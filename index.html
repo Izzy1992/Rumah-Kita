@@ -3,24 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>RUMAH KITA — Kehidupan Keluarga & Rumah Impian</title>
-  <meta name="theme-color" content="#0f172a" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <title>RUMAH KITA — Edisi 16-Bit Pixel Life</title>
+  <meta name="theme-color" content="#4a2c18" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <style>
     :root {
-      --bg: #0f172a;
-      --panel: rgba(15, 23, 42, 0.94);
-      --panel-solid: #0f172a;
-      --card: rgba(30, 41, 59, 0.88);
-      --border: rgba(148, 163, 184, 0.24);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --gold: #fde047;
-      --green: #34d399;
-      --warn: #fbbf24;
-      --danger: #f87171;
+      --wood-dark: #4a2c18;
+      --wood-mid: #7c4d2b;
+      --wood-light: #b37a4c;
+      --cream-bg: #f6ecd7;
+      --cream-card: #fffaf0;
+      --cream-shade: #e6d5b5;
+      --ink: #2b1a10;
+      --ink-muted: #6b4c35;
+      --green-btn: #3d8b40;
+      --gold-btn: #eab308;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-right: env(safe-area-inset-right, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -39,9 +38,9 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #4e8c45;
+      color: var(--ink);
+      font-family: "Trebuchet MS", "Segoe UI", Roboto, sans-serif;
     }
 
     #app {
@@ -62,10 +61,9 @@
       touch-action: none;
       cursor: grab;
     }
-
     canvas:active { cursor: grabbing; }
 
-    /* Top HUD */
+    /* Papan Tanda Kayu & Krim di Atas */
     .hud-top {
       position: fixed;
       top: calc(8px + var(--safe-top));
@@ -73,191 +71,192 @@
       right: calc(8px + var(--safe-right));
       z-index: 20;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       pointer-events: none;
       flex-wrap: wrap;
     }
 
-    .hud-group {
+    .wood-board {
       display: flex;
       align-items: center;
       gap: 6px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 6px 10px;
-      backdrop-filter: blur(10px);
+      background: var(--cream-bg);
+      border: 3px solid var(--wood-dark);
+      box-shadow: inset 0 0 0 2px var(--wood-light), 0 4px 0 rgba(43, 26, 16, 0.45);
+      border-radius: 10px;
+      padding: 5px 9px;
       pointer-events: auto;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
-      max-width: 100%;
       flex-wrap: wrap;
+      max-width: 100%;
     }
 
-    .brand-title {
+    .brand-tag {
+      background: var(--wood-dark);
+      color: #fde047;
       font-weight: 900;
-      font-size: 13px;
-      letter-spacing: 0.04em;
-      color: var(--gold);
-      white-space: nowrap;
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      padding: 3px 8px;
+      border-radius: 6px;
     }
 
-    .pill {
+    .chip {
       display: inline-flex;
       align-items: center;
       gap: 4px;
       font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 8px;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: var(--cream-shade);
+      border: 1.5px solid var(--wood-mid);
+      color: var(--ink);
       white-space: nowrap;
     }
 
-    .pill-phase {
-      background: rgba(250, 204, 21, 0.18);
-      border: 1px solid rgba(250, 204, 21, 0.45);
-      color: #fef08a;
-    }
-
-    .pill-money {
-      background: rgba(52, 211, 153, 0.18);
-      border: 1px solid rgba(52, 211, 153, 0.45);
-      color: #6ee7b7;
+    .chip-money {
+      background: #dcfce7;
+      border-color: #166534;
+      color: #14532d;
       font-variant-numeric: tabular-nums;
     }
 
-    .pill-clock {
-      background: rgba(56, 189, 248, 0.16);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      color: #e0f2fe;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .pill-day {
-      background: rgba(168, 85, 247, 0.22);
-      border: 1px solid rgba(192, 132, 252, 0.4);
-      color: #f3e8ff;
-    }
-
-    .pill-ff {
-      background: rgba(249, 115, 22, 0.26);
-      border: 1px solid rgba(251, 146, 60, 0.55);
-      color: #ffedd5;
+    .chip-ff {
+      background: #ffedd5;
+      border-color: #c2410c;
+      color: #9a3412;
       display: none;
     }
-    .pill-ff.active { display: inline-flex; }
+    .chip-ff.active { display: inline-flex; }
 
-    .sync-dot {
-      width: 8px;
-      height: 8px;
+    .sync-led {
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
+      border: 1.5px solid var(--wood-dark);
       background: #94a3b8;
-      display: inline-block;
     }
-    .sync-dot.ok { background: #34d399; box-shadow: 0 0 8px #34d399; }
-    .sync-dot.saving { background: #fbbf24; }
-    .sync-dot.err { background: #f87171; }
+    .sync-led.ok { background: #22c55e; }
+    .sync-led.saving { background: #f59e0b; }
+    .sync-led.err { background: #ef4444; }
 
-    .btn-hud {
-      border: 1px solid var(--border);
-      background: rgba(30, 41, 59, 0.92);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 6px 10px;
+    .px-btn {
+      background: var(--cream-card);
+      color: var(--ink);
+      border: 2.5px solid var(--wood-dark);
+      box-shadow: 0 3px 0 var(--wood-dark);
+      border-radius: 8px;
+      padding: 5px 9px;
       font-size: 11.5px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       white-space: nowrap;
-      transition: transform 0.1s, background 0.15s;
+      transition: transform 0.08s;
     }
-    .btn-hud:active { transform: scale(0.96); }
-    .btn-hud.primary {
-      background: linear-gradient(135deg, #0284c7, #2563eb);
-      border-color: rgba(125, 211, 252, 0.45);
+    .px-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--wood-dark);
     }
-    .btn-hud.upgrade-ready {
-      background: linear-gradient(135deg, #d97706, #eab308);
-      color: #0f172a;
-      border-color: #fef08a;
-      animation: pulseBtn 1.8s infinite;
+    .px-btn.primary {
+      background: var(--wood-mid);
+      color: #fffaf0;
     }
-    @keyframes pulseBtn {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.5); }
-      50% { box-shadow: 0 0 14px 3px rgba(250, 204, 21, 0.35); }
+    .px-btn.gold {
+      background: var(--gold-btn);
+      color: var(--ink);
+      animation: pulseGold 1.8s infinite;
+    }
+    .px-btn.green {
+      background: var(--green-btn);
+      color: #fff;
+    }
+    .px-btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      animation: none;
     }
 
-    /* Bottom Ticker & Zoom */
-    .activity-ticker {
+    @keyframes pulseGold {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.12); }
+    }
+
+    /* Bar Cerita Bawah */
+    .story-bar {
       position: fixed;
-      left: calc(10px + var(--safe-left));
-      bottom: calc(12px + var(--safe-bottom));
-      right: calc(64px + var(--safe-right));
-      max-width: 520px;
+      left: calc(8px + var(--safe-left));
+      bottom: calc(10px + var(--safe-bottom));
+      right: calc(102px + var(--safe-right));
+      max-width: 540px;
       z-index: 18;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 7px 11px;
-      backdrop-filter: blur(10px);
+      background: var(--cream-bg);
+      border: 3px solid var(--wood-dark);
+      box-shadow: inset 0 0 0 2px var(--wood-light), 0 4px 0 rgba(43, 26, 16, 0.45);
+      border-radius: 10px;
+      padding: 6px 10px;
       font-size: 11.5px;
       line-height: 1.35;
-      color: #e2e8f0;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      color: var(--ink);
     }
-    .ticker-label {
-      font-size: 10px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--accent);
-      margin-bottom: 2px;
+    .story-head {
       display: flex;
       justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--wood-mid);
+      margin-bottom: 2px;
     }
 
-    .zoom-controls {
+    /* Pad Kamera & Zum */
+    .cam-pad {
       position: fixed;
-      right: calc(10px + var(--safe-right));
-      bottom: calc(12px + var(--safe-bottom));
+      right: calc(8px + var(--safe-right));
+      bottom: calc(10px + var(--safe-bottom));
       z-index: 20;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 6px;
-      backdrop-filter: blur(10px);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-    }
-    .zoom-btn {
-      width: 38px;
-      height: 36px;
+      gap: 5px;
+      background: var(--cream-bg);
+      border: 3px solid var(--wood-dark);
+      box-shadow: 0 4px 0 rgba(43, 26, 16, 0.45);
       border-radius: 10px;
-      border: 1px solid var(--border);
-      background: rgba(30, 41, 59, 0.92);
-      color: var(--text);
-      font-weight: 800;
-      font-size: 13px;
+      padding: 5px;
+    }
+    .cam-row { display: flex; gap: 5px; }
+    .cam-btn {
+      width: 36px;
+      height: 34px;
+      border-radius: 7px;
+      border: 2px solid var(--wood-dark);
+      background: var(--cream-card);
+      box-shadow: 0 2px 0 var(--wood-dark);
+      color: var(--ink);
+      font-weight: 900;
+      font-size: 12px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
     }
+    .cam-btn.active { background: var(--gold-btn); }
+    .cam-btn:active { transform: translateY(2px); box-shadow: none; }
 
-    /* Slide-Over Drawer */
+    /* Laci Menu Kayu & Krim */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.58);
+      background: rgba(28, 17, 10, 0.52);
       z-index: 30;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s ease;
+      transition: opacity 0.2s;
     }
     .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
 
@@ -267,8 +266,8 @@
       right: 0;
       bottom: 0;
       width: min(430px, 95vw);
-      background: var(--panel-solid);
-      border-left: 1px solid var(--border);
+      background: var(--cream-bg);
+      border-left: 4px solid var(--wood-dark);
       z-index: 35;
       transform: translateX(102%);
       transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
@@ -277,7 +276,6 @@
       padding-top: var(--safe-top);
       padding-bottom: var(--safe-bottom);
       padding-right: var(--safe-right);
-      box-shadow: -12px 0 36px rgba(0, 0, 0, 0.55);
     }
     .drawer.open { transform: translateX(0); }
 
@@ -285,55 +283,59 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 11px 14px;
-      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      background: var(--wood-dark);
+      color: #fffaf0;
     }
 
     .drawer-tabs {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
-      padding: 9px 12px;
-      border-bottom: 1px solid var(--border);
-      background: rgba(15, 23, 42, 0.75);
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      padding: 8px 10px;
+      background: var(--cream-shade);
+      border-bottom: 2.5px solid var(--wood-dark);
     }
     .tab-btn {
-      padding: 7px 4px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: rgba(30, 41, 59, 0.7);
-      color: var(--muted);
-      font-size: 10.5px;
-      font-weight: 700;
+      padding: 6px 2px;
+      border-radius: 7px;
+      border: 2px solid var(--wood-mid);
+      background: var(--cream-card);
+      color: var(--ink-muted);
+      font-size: 10px;
+      font-weight: 800;
       cursor: pointer;
     }
     .tab-btn.active {
-      background: rgba(56, 189, 248, 0.22);
-      border-color: rgba(56, 189, 248, 0.6);
-      color: #fff;
+      background: var(--wood-mid);
+      border-color: var(--wood-dark);
+      color: #fffaf0;
     }
 
     .drawer-body {
       flex: 1;
       overflow-y: auto;
-      padding: 12px;
+      padding: 11px;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 11px 12px;
+      background: var(--cream-card);
+      border: 2.5px solid var(--wood-dark);
+      box-shadow: 0 3px 0 rgba(74, 44, 24, 0.25);
+      border-radius: 10px;
+      padding: 10px 11px;
     }
     .card h4 {
-      margin: 0 0 8px 0;
+      margin: 0 0 7px 0;
       font-size: 11.5px;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #93c5fd;
+      letter-spacing: 0.04em;
+      color: var(--wood-dark);
+      border-bottom: 1.5px dashed var(--wood-light);
+      padding-bottom: 4px;
     }
 
     .stat-row {
@@ -342,162 +344,99 @@
       align-items: center;
       gap: 8px;
       font-size: 11.5px;
-      padding: 5px 0;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      padding: 4px 0;
+      border-bottom: 1px solid rgba(124, 77, 43, 0.15);
     }
     .stat-row:last-child { border-bottom: none; }
 
-    .preset-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
-    }
-    .pill-btn {
-      padding: 8px 9px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: rgba(15, 23, 42, 0.88);
-      color: var(--text);
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-    }
-    .pill-btn.active {
-      background: rgba(14, 165, 233, 0.28);
-      border-color: #38bdf8;
-      color: #fff;
-    }
-    .pill-btn.gold {
-      background: linear-gradient(135deg, #d97706, #eab308);
-      color: #0f172a;
-      border-color: #fef08a;
-    }
-    .pill-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
 
-    .phase-card {
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 9px 10px;
-      background: rgba(15, 23, 42, 0.75);
+    .phase-box {
+      border: 2px solid var(--wood-mid);
+      border-radius: 9px;
+      padding: 8px 9px;
+      background: var(--cream-bg);
       margin-bottom: 8px;
     }
-    .phase-card.current {
-      border-color: #38bdf8;
-      background: rgba(14, 165, 233, 0.12);
-    }
-    .phase-card.unlocked {
-      border-color: rgba(52, 211, 153, 0.45);
+    .phase-box.current {
+      border-color: #166534;
+      background: #f0fdf4;
     }
 
-    .char-selector-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-    .chip-select {
-      padding: 5px 8px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: rgba(15, 23, 42, 0.88);
-      color: #cbd5e1;
-      font-size: 10.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .chip-select.active {
-      background: rgba(56, 189, 248, 0.26);
-      border-color: #38bdf8;
-      color: #fff;
-    }
-
-    .trait-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      margin: 6px 0;
-    }
-    .trait-tag {
+    .trait-pill {
+      display: inline-block;
       font-size: 10px;
-      font-weight: 700;
+      font-weight: 800;
       padding: 2px 7px;
-      border-radius: 999px;
-      background: rgba(168, 85, 247, 0.2);
-      border: 1px solid rgba(192, 132, 252, 0.4);
-      color: #e9d5ff;
-    }
-
-    .bar-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 6px 10px;
-    }
-    .bar-item { display: flex; flex-direction: column; gap: 2px; }
-    .bar-label { display: flex; justify-content: space-between; font-size: 10px; color: #cbd5e1; font-weight: 600; }
-    .bar-track {
-      width: 100%;
-      height: 6px;
       border-radius: 99px;
-      background: rgba(15, 23, 42, 0.92);
-      overflow: hidden;
-      border: 1px solid rgba(148, 163, 184, 0.2);
+      background: #fef3c7;
+      border: 1.5px solid #b45309;
+      color: #78350f;
+      margin: 2px 3px 2px 0;
     }
-    .bar-fill { height: 100%; border-radius: 99px; transition: width 0.25s ease; }
 
-    .thought-box {
-      background: rgba(15, 23, 42, 0.82);
-      border-left: 3px solid #38bdf8;
+    .bar-wrap { margin-bottom: 6px; }
+    .bar-top { display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 700; margin-bottom: 2px; }
+    .bar-bg {
+      height: 8px;
+      border-radius: 5px;
+      background: var(--cream-shade);
+      border: 1.5px solid var(--wood-dark);
+      overflow: hidden;
+    }
+    .bar-fill { height: 100%; transition: width 0.25s; }
+
+    .thought-card {
+      background: #fef9c3;
+      border: 1.5px solid #ca8a04;
       border-radius: 8px;
       padding: 7px 9px;
       font-size: 11.5px;
       font-style: italic;
-      color: #e0f2fe;
+      color: #713f12;
       margin: 6px 0;
     }
 
     .mem-list {
       margin: 0;
       padding-left: 16px;
-      font-size: 10.5px;
-      color: #cbd5e1;
+      font-size: 11px;
       line-height: 1.45;
+      color: var(--ink);
     }
 
-    .input-box {
+    .input-px {
       width: 100%;
-      padding: 8px 10px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: rgba(15, 23, 42, 0.92);
-      color: #fff;
+      padding: 7px 9px;
+      border-radius: 7px;
+      border: 2px solid var(--wood-dark);
+      background: #fff;
+      color: var(--ink);
       font-size: 12px;
+      font-weight: 700;
       user-select: text;
     }
 
-    /* Toast Banner for Offline Catch-up / Milestones */
     .toast-banner {
       position: fixed;
-      top: calc(58px + var(--safe-top));
+      top: calc(60px + var(--safe-top));
       left: 50%;
       transform: translateX(-50%);
       z-index: 28;
-      background: rgba(15, 23, 42, 0.96);
-      border: 1px solid #fde047;
+      background: var(--wood-dark);
+      border: 2.5px solid #fde047;
       color: #fef9c3;
-      padding: 9px 15px;
-      border-radius: 12px;
+      padding: 8px 14px;
+      border-radius: 10px;
       font-size: 11.5px;
-      font-weight: 600;
-      box-shadow: 0 10px 28px rgba(0,0,0,0.5);
-      max-width: min(460px, 92vw);
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      max-width: min(440px, 92vw);
       text-align: center;
       display: none;
     }
-    .toast-banner.show { display: block; animation: fadeInOut 6.5s ease forwards; }
-    @keyframes fadeInOut {
+    .toast-banner.show { display: block; animation: toastAnim 6s ease forwards; }
+    @keyframes toastAnim {
       0% { opacity: 0; transform: translate(-50%, -8px); }
       10% { opacity: 1; transform: translate(-50%, 0); }
       85% { opacity: 1; }
@@ -505,18 +444,11 @@
     }
 
     @media (orientation: portrait) and (max-width: 600px) {
-      .activity-ticker {
-        bottom: calc(64px + var(--safe-bottom));
-        right: calc(10px + var(--safe-right));
+      .story-bar {
+        bottom: calc(92px + var(--safe-bottom));
+        right: calc(8px + var(--safe-right));
         max-width: none;
       }
-      .zoom-controls {
-        flex-direction: row;
-        bottom: calc(10px + var(--safe-bottom));
-        right: calc(10px + var(--safe-right));
-        padding: 4px;
-      }
-      .zoom-btn { width: 36px; height: 32px; font-size: 12px; }
     }
   </style>
 </head>
@@ -524,40 +456,44 @@
   <div id="app">
     <canvas id="worldCanvas"></canvas>
 
-    <!-- Top HUD -->
     <div class="hud-top">
-      <div class="hud-group">
-        <span class="brand-title">RUMAH KITA</span>
-        <span class="pill pill-phase" id="phasePill">Fasa 1: Rumah 1 Bilik</span>
-        <span class="pill pill-money" id="moneyPill">RM 1,500</span>
-        <span class="pill pill-day" id="dayPill">Bln 1 · Hari 1 (Isnin)</span>
-        <span class="pill pill-clock" id="clockPill">07:00 AM</span>
-        <span class="pill pill-ff" id="ffPill">⏩ Kerja 8AM–6PM</span>
+      <div class="wood-board">
+        <span class="brand-tag">RUMAH KITA</span>
+        <span class="chip" id="phaseTag">Fasa 1: 1 Bilik</span>
+        <span class="chip chip-money" id="moneyTag">RM 1,500</span>
+        <span class="chip" id="dayTag">Bln 1 · Hari 1 (Isnin)</span>
+        <span class="chip" id="clockTag">07:00 AM</span>
+        <span class="chip" id="weatherTag">☀️ Cerah</span>
+        <span class="chip chip-ff" id="ffTag">⏩ Kerja 8AM–6PM</span>
       </div>
-      <div class="hud-group">
-        <span class="sync-dot" id="syncDot" title="Status Simpanan Awan"></span>
-        <button class="btn-hud" id="soundBtn">🔇 Bunyi</button>
-        <button class="btn-hud" id="upgradeQuickBtn">🏡 Naik Taraf</button>
-        <button class="btn-hud primary" id="openDrawerBtn">☰ Menu</button>
+      <div class="wood-board">
+        <span class="sync-led" id="syncDot" title="Status Simpanan Awan"></span>
+        <button class="px-btn" id="snapBtn" title="Simpan Kenangan">📸</button>
+        <button class="px-btn" id="audioBtn">🔇</button>
+        <button class="px-btn" id="upgradeHudBtn">🏡 Naik Taraf</button>
+        <button class="px-btn primary" id="openMenuBtn">☰ Menu</button>
       </div>
     </div>
 
     <div class="toast-banner" id="toastBanner"></div>
 
-    <!-- Bottom Live Activity Ticker -->
-    <div class="activity-ticker">
-      <div class="ticker-label">
-        <span>Aktiviti Semasa • Ketik Watak</span>
-        <span id="incomeSummaryLabel">Gaji: RM4,400/bln</span>
+    <div class="story-bar">
+      <div class="story-head">
+        <span id="storyTitle">Kehidupan Keluarga · Ketik Watak</span>
+        <span id="salaryLabel">Gaji: RM4,400/bln</span>
       </div>
-      <div id="tickerText">Papa &amp; Mama memulakan hidup berumah tangga di rumah kecil 1 bilik mereka.</div>
+      <div id="storyText">Papa &amp; Mama memulakan hidup berumah tangga di rumah kecil 1 bilik studio.</div>
     </div>
 
-    <!-- Zoom Controls -->
-    <div class="zoom-controls">
-      <button class="zoom-btn" id="zoomInBtn" title="Zum Masuk">+</button>
-      <button class="zoom-btn" id="zoomFitBtn" title="Muat Semua">Fit</button>
-      <button class="zoom-btn" id="zoomOutBtn" title="Zum Keluar">−</button>
+    <div class="cam-pad">
+      <div class="cam-row">
+        <button class="cam-btn" id="zoomInBtn" title="Zum Masuk">+</button>
+        <button class="cam-btn" id="zoomOutBtn" title="Zum Keluar">−</button>
+      </div>
+      <div class="cam-row">
+        <button class="cam-btn" id="zoomFitBtn" title="Muat Rumah">Fit</button>
+        <button class="cam-btn" id="followBtn" title="Ikut Watak Dipilih">🎯</button>
+      </div>
     </div>
 
     <div class="drawer-backdrop" id="drawerBackdrop"></div>
@@ -565,17 +501,18 @@
     <aside class="drawer" id="controlDrawer">
       <div class="drawer-header">
         <div>
-          <div style="font-weight:800;font-size:14px;color:#fde047;">RUMAH KITA • Kemajuan Hidup</div>
-          <div style="font-size:11px;color:#94a3b8;">Kewangan, Naik Taraf Rumah, Watak &amp; Awan</div>
+          <div style="font-weight:900;font-size:14px;color:#fde047;">RUMAH KITA · 16-Bit Pixel Life</div>
+          <div style="font-size:11px;color:#e6d5b5;">Kewangan, Naik Taraf, Watak, Album &amp; Awan</div>
         </div>
-        <button class="btn-hud" id="closeDrawerBtn">✕ Tutup</button>
+        <button class="px-btn" id="closeMenuBtn">✕ Tutup</button>
       </div>
 
       <div class="drawer-tabs">
         <button class="tab-btn active" data-tab="house">🏡 Rumah</button>
-        <button class="tab-btn" data-tab="family">👨‍👩‍👦‍👦 Keluarga</button>
+        <button class="tab-btn" data-tab="family">👨‍👩‍👦‍👦 Ahli</button>
         <button class="tab-btn" data-tab="inspect">🔍 Watak</button>
-        <button class="tab-btn" data-tab="cloud">☁️ Simpanan</button>
+        <button class="tab-btn" data-tab="album">📸 Album</button>
+        <button class="tab-btn" data-tab="cloud">☁️ Awan</button>
       </div>
 
       <div class="drawer-body" id="drawerBody"></div>
@@ -587,60 +524,59 @@
       'use strict';
 
       /* =========================================================================
-         1. KONFIGURASI FIREBASE REALTIME DATABASE & SIMPANAN MERENTAS PERANTI
+         1. FIREBASE REALTIME DATABASE & SIMPANAN MERENTAS PERANTI
          ========================================================================= */
       const FIREBASE_DB_URL = 'https://rumah-kita-57ff0-default-rtdb.asia-southeast1.firebasedatabase.app';
-      const LOCAL_STORAGE_KEY = 'rumah_kita_save_v2';
-      const FAMILY_CODE_KEY = 'rumah_kita_family_code';
+      const LOCAL_KEY = 'rumah_kita_16bit_v4';
+      const CODE_KEY = 'rumah_kita_family_code';
 
-      let familyCode = (localStorage.getItem(FAMILY_CODE_KEY) || 'keluarga-kita').trim().toLowerCase().replace(/[^a-z0-9-_]/g, '') || 'keluarga-kita';
-      let cloudStatus = 'idle'; // 'idle' | 'saving' | 'ok' | 'err'
-      let lastCloudSyncTime = 0;
+      let familyCode = (localStorage.getItem(CODE_KEY) || 'keluarga-kita').trim().toLowerCase().replace(/[^a-z0-9-_]/g, '') || 'keluarga-kita';
+      let cloudStatus = 'idle';
+      let lastCloudPush = 0;
 
-      function setSyncStatus(status) {
+      function setSyncDot(status) {
         cloudStatus = status;
-        const dot = document.getElementById('syncDot');
-        if (!dot) return;
-        dot.className = 'sync-dot ' + (status === 'ok' ? 'ok' : status === 'saving' ? 'saving' : status === 'err' ? 'err' : '');
+        const el = document.getElementById('syncDot');
+        if (el) el.className = 'sync-led ' + (status === 'ok' ? 'ok' : status === 'saving' ? 'saving' : status === 'err' ? 'err' : '');
       }
 
       /* =========================================================================
-         2. DEFINISI 4 FASA PERKEMBANGAN RUMAH, GAJI BULANAN & KOS SARA HIDUP
+         2. 4 FASA PERKEMBANGAN RUMAH & EKONOMI BULANAN REALISTIK
          ========================================================================= */
       const PHASES = [
         {
           phase: 1,
-          title: 'Fasa 1: Rumah Permulaan (1 Bilik)',
+          title: 'Fasa 1: Permulaan (1 Bilik)',
           shortTitle: 'Fasa 1: 1 Bilik',
           subtitle: 'Papa & Mama baru mendirikan rumah tangga di rumah studio 1 bilik.',
           upgradeCost: 0,
-          minDays: 0,
-          papaSalaryMonthly: 2400,
-          mamaSalaryMonthly: 2000,
-          monthlyBills: 1650, // Sewa, bil elektrik/air, barang dapur asas
-          membersUnlocked: ['papa', 'mama'],
+          papaSalary: 2400,
+          mamaSalary: 2000,
+          monthlyBills: 1650,
+          unlocked: ['papa', 'mama'],
+          camBounds: { c1: 14, r1: 9, c2: 38, r2: 33 },
           features: [
-            '1 Bilik Studio (Katil Kelamin, Dapur Mini, Sofa & TV)',
-            '1 Tandas Kecil Bersambung',
-            'Halaman kecil berpagar & basikal harian',
-            'Papa & Mama bekerja 8:00 AM – 6:00 PM (Isnin–Jumaat)'
+            '1 Bilik Studio (Katil Kelamin, Meja Makan, Dapur Mini & Sofa)',
+            'Tandas Kecil Bersambung, Basikal Harian & Ampaian Baju',
+            'Halaman berpagar kayu & pokok rendang',
+            'Rutin kerja Isnin–Jumaat (8:00 AM – 6:00 PM)'
           ]
         },
         {
           phase: 2,
-          title: 'Fasa 2: Cahaya Mata Pertama (Isaac)',
+          title: 'Fasa 2: Anak Pertama (Baby Isaac)',
           shortTitle: 'Fasa 2: 2 Bilik + Isaac',
-          subtitle: 'Kelahiran Isaac! Rumah diubah suai dengan Ruang Tamu, Dapur & Parkir Kereta.',
+          subtitle: 'Kelahiran Isaac! Rumah membesar dengan Ruang Tamu, Dapur & Kereta.',
           upgradeCost: 5500,
-          minDays: 10,
-          papaSalaryMonthly: 3200,
-          mamaSalaryMonthly: 2600,
-          monthlyBills: 2450, // Ansuran rumah/kereta, susu/lampin Isaac, bil
-          membersUnlocked: ['papa', 'mama', 'isaac'],
+          papaSalary: 3300,
+          mamaSalary: 2700,
+          monthlyBills: 2500,
+          unlocked: ['papa', 'mama', 'isaac'],
+          camBounds: { c1: 10, r1: 7, c2: 42, r2: 36 },
           features: [
-            'Ruang Tamu & Dapur Makan berasingan yang lebih luas',
-            'Katil bayi & sudut permainan untuk Isaac',
-            'Anjung hadapan & laluan parkir kereta keluarga',
+            'Bilik Tidur Utama lengkap dengan Katil Bayi Isaac',
+            'Ruang Tamu berkarpet & Dapur Makan berasingan',
+            'Anjung hadapan & ruang parkir kereta keluarga',
             'Kenaikan gaji bulanan Papa & Mama'
           ]
         },
@@ -648,191 +584,312 @@
           phase: 3,
           title: 'Fasa 3: 2 Anak & Tamtam (Hayyan)',
           shortTitle: 'Fasa 3: 3 Bilik + Hayyan',
-          subtitle: 'Keluarga bertambah dengan kelahiran Hayyan & kucing kesayangan Tamtam!',
+          subtitle: 'Kelahiran Hayyan & kucing kesayangan Tamtam memeriahkan rumah!',
           upgradeCost: 14000,
-          minDays: 25,
-          papaSalaryMonthly: 4300,
-          mamaSalaryMonthly: 3400,
-          monthlyBills: 3400,
-          membersUnlocked: ['papa', 'mama', 'isaac', 'hayyan', 'kucing'],
+          papaSalary: 4400,
+          mamaSalary: 3500,
+          monthlyBills: 3450,
+          unlocked: ['papa', 'mama', 'isaac', 'hayyan', 'kucing'],
+          camBounds: { c1: 7, r1: 5, c2: 45, r2: 38 },
           features: [
-            'Bilik Tidur Anak-Anak berasingan dengan katil dua tingkat',
-            'Bilik Mandi & Tandas berasingan yang selesa',
+            'Bilik Tidur Anak-Anak dengan dua katil & kotak mainan',
+            'Bilik Mandi & Tandas berasingan yang luas',
             'Taman permainan halaman (Gelongsor & Buaian)',
-            'Rumah khas untuk Tamtam (Kucing)'
+            'Rumah khas untuk Tamtam (Kucing kesayangan)'
           ]
         },
         {
           phase: 4,
-          title: 'Fasa 4: Rumah Impian & Keluarga Besar',
+          title: 'Fasa 4: Keluarga Besar & Rumah Impian',
           shortTitle: 'Fasa 4: Rumah Impian',
-          subtitle: 'Banglo lengkap dengan Pejabat WFH, Kolam Renang, BBQ & lawatan saudara-mara!',
+          subtitle: 'Banglo lengkap dengan Pejabat WFH, Kolam Renang, BBQ & lawatan keluarga!',
           upgradeCost: 30000,
-          minDays: 45,
-          papaSalaryMonthly: 5800,
-          mamaSalaryMonthly: 4500,
-          monthlyBills: 4600,
-          membersUnlocked: ['papa', 'mama', 'isaac', 'hayyan', 'kucing', 'ayam', 'itik'],
+          papaSalary: 6000,
+          mamaSalary: 4600,
+          monthlyBills: 4700,
+          unlocked: ['papa', 'mama', 'isaac', 'hayyan', 'kucing', 'ayam', 'itik'],
+          camBounds: { c1: 4, r1: 3, c2: 48, r2: 40 },
           features: [
-            'Bilik Pejabat WFH untuk Papa & Bilik Mainan khas',
+            'Pejabat WFH untuk Papa & Bilik Mainan penuh permainan',
             'Kolam Renang keluarga & Sudut BBQ hujung minggu',
             'Reban Ciken (Ayam) & Pondok Kwek Kwek (Itik)',
-            'Akses penuh untuk lawatan Atok, TokPa, Mummy Ngah, Amaya & Sepupu!'
+            'Lawatan hujung minggu daripada Atok, TokPa, Mummy Ngah & Sepupu'
           ]
         }
       ];
 
       /* =========================================================================
-         3. PERWATAKAN, SIFAT (TRAITS) & DIALOG BAHASA MELAYU
+         3. PERWATAKAN, SIFAT (TRAITS) & BANK DIALOG ANTI-ULANG
          ========================================================================= */
       const PROFILES = {
         papa: {
           name: 'Papa', age: '34 Tahun', role: 'Bapa (Eksekutif IT)',
           traits: ['Bertanggungjawab', 'Penyayang', 'Rajin Bekerja', 'Tenang'],
-          likes: ['work', 'play_kids', 'chat', 'eat', 'wash_car', 'bbq', 'tv'],
-          shirt: '#1d4ed8', pants: '#1e293b', hair: '#0f172a', skin: '#fcd34d', hijabi: false, scale: 1.0, speed: 56
+          shirt: '#2563eb', pants: '#1e293b', hair: '#1c1917', skin: '#f5cba7', hijabi: false, glasses: true, scale: 1.0, speed: 52
         },
         mama: {
           name: 'Mama', age: '31 Tahun', role: 'Ibu (Pegawai Pentadbiran)',
-          traits: ['Penyayang', 'Cermat & Kemas', 'Prihatin', 'Ceria'],
-          likes: ['cook', 'tidy', 'care_kids', 'chat', 'eat', 'tv'],
-          shirt: '#e11d48', pants: '#334155', hair: '#fda4af', skin: '#fde68a', hijabi: true, scale: 0.97, speed: 54
+          traits: ['Penyayang', 'Cermat & Kemas', 'Prihatin', 'Lemah Lembut'],
+          shirt: '#e11d48', pants: '#334155', hair: '#f9a8d4', skin: '#fad7a0', hijabi: true, scale: 0.97, speed: 50
         },
         isaac: {
           name: 'Isaac', age: 'Anak Sulung', role: 'Anak Sulung',
-          traits: ['Aktif', 'Ingin Tahu', 'Ceria', 'Berani'],
-          likes: ['slide', 'playroom', 'swim', 'swing', 'eat', 'pets'],
-          shirt: '#16a34a', pants: '#1e3a8a', hair: '#1e293b', skin: '#fde68a', hijabi: false, scale: 0.82, speed: 60
+          traits: ['Aktif', 'Berani', 'Ingin Tahu', 'Sayang Adik'],
+          shirt: '#16a34a', pants: '#1e3a8a', hair: '#1c1917', skin: '#fad7a0', hijabi: false, scale: 0.82, speed: 56
         },
         hayyan: {
           name: 'Hayyan', age: 'Anak Kedua', role: 'Anak Kedua',
-          traits: ['Manja', 'Suka Haiwan', 'Periangnya', 'Kreatif'],
-          likes: ['pets', 'playroom', 'slide', 'eat', 'swing'],
-          shirt: '#ea580c', pants: '#334155', hair: '#451a03', skin: '#fde68a', hijabi: false, scale: 0.76, speed: 56
+          traits: ['Manja', 'Suka Haiwan', 'Ceria', 'Kreatif'],
+          shirt: '#ea580c', pants: '#334155', hair: '#451a03', skin: '#fad7a0', hijabi: false, scale: 0.76, speed: 52
         },
         atok: {
           name: 'Atok', age: '55 Tahun', role: 'Nenek (Ibu Papa)',
-          traits: ['Lemah Lembut', 'Pandai Memasak', 'Suka Bercerita'],
-          likes: ['cook', 'care_kids', 'chat'],
-          shirt: '#9333ea', pants: '#3b0764', hair: '#e9d5ff', skin: '#fde68a', hijabi: true, scale: 0.94, speed: 48
+          traits: ['Pandai Memasak', 'Penyayang', 'Suka Bercerita'],
+          shirt: '#9333ea', pants: '#3b0764', hair: '#e9d5ff', skin: '#fad7a0', hijabi: true, scale: 0.94, speed: 45
         },
         atok_bas: {
           name: 'Atok Bas', age: '57 Tahun', role: 'Datuk (Bapa Papa)',
           traits: ['Ramah', 'Suka Berkebun', 'Penyabar'],
-          likes: ['garden', 'chat', 'care_kids'],
-          shirt: '#0284c7', pants: '#1e293b', hair: '#cbd5e1', skin: '#fcd34d', hijabi: false, scale: 0.96, speed: 48
+          shirt: '#0284c7', pants: '#1e293b', hair: '#cbd5e1', skin: '#f5cba7', hijabi: false, scale: 0.96, speed: 45
         },
         tokpa: {
           name: 'TokPa', age: '65 Tahun', role: 'Datuk (Bapa Mama)',
           traits: ['Tenang', 'Bijaksana', 'Suka Membaca'],
-          likes: ['rest', 'chat'],
-          shirt: '#475569', pants: '#0f172a', hair: '#f1f5f9', skin: '#fde68a', hijabi: false, scale: 0.94, speed: 44
+          shirt: '#475569', pants: '#0f172a', hair: '#f1f5f9', skin: '#fad7a0', hijabi: false, scale: 0.94, speed: 42
         },
         tokma: {
           name: 'Tokma', age: '63 Tahun', role: 'Nenek (Ibu Mama)',
-          traits: ['Penyayang', 'Mesra Cucu', 'Ceria'],
-          likes: ['chat', 'cook', 'care_kids'],
-          shirt: '#be185d', pants: '#500724', hair: '#fbcfe8', skin: '#fde68a', hijabi: true, scale: 0.92, speed: 44
+          traits: ['Mesra Cucu', 'Ceria', 'Penyayang'],
+          shirt: '#be185d', pants: '#500724', hair: '#fbcfe8', skin: '#fad7a0', hijabi: true, scale: 0.92, speed: 42
         },
         mummy_ngah: {
           name: 'Mummy Ngah', age: '31 Tahun', role: 'Ibu Saudara',
-          traits: ['Prihatin', 'Rajin', 'Suka Kanak-Kanak'],
-          likes: ['care_kids', 'cook', 'chat'],
-          shirt: '#db2777', pants: '#1e293b', hair: '#f472b6', skin: '#fde68a', hijabi: true, scale: 0.97, speed: 52
+          traits: ['Prihatin', 'Rajin', 'Ceria'],
+          shirt: '#db2777', pants: '#1e293b', hair: '#f472b6', skin: '#fad7a0', hijabi: true, scale: 0.97, speed: 48
         },
         zaef: {
-          name: 'Zaef', age: '7 Tahun', role: 'Sepupu (Abang)',
+          name: 'Zaef', age: '7 Tahun', role: 'Sepupu',
           traits: ['Cergas', 'Melindungi Adik', 'Suka Berenang'],
-          likes: ['swim', 'slide', 'playroom'],
-          shirt: '#0d9488', pants: '#0f172a', hair: '#1e293b', skin: '#fde68a', hijabi: false, scale: 0.87, speed: 60
+          shirt: '#0d9488', pants: '#0f172a', hair: '#1c1917', skin: '#fad7a0', hijabi: false, scale: 0.87, speed: 56
         },
         alina: {
           name: 'Alina', age: '5 Tahun', role: 'Sepupu',
           traits: ['Kreatif', 'Kemas', 'Suka Masak-Masak'],
-          likes: ['playroom', 'swing', 'pets'],
-          shirt: '#ec4899', pants: '#4c1d95', hair: '#3f2e21', skin: '#fde68a', hijabi: false, scale: 0.82, speed: 58
+          shirt: '#ec4899', pants: '#4c1d95', hair: '#3f2e21', skin: '#fad7a0', hijabi: false, scale: 0.82, speed: 54
         },
         kucing: {
           name: 'Tamtam', age: '2 Tahun', role: 'Kucing Kesayangan',
-          traits: ['Manja', 'Aktif Malam', 'Suka Dibelai'],
-          likes: ['pets', 'rest', 'eat'],
-          shirt: '#1e293b', pants: '#1e293b', hair: '#334155', skin: '#475569', hijabi: false, scale: 0.68, speed: 60, isPet: true, petType: 'cat'
+          traits: ['Manja', 'Suka Dibelai', 'Lincah'],
+          shirt: '#292524', pants: '#292524', hair: '#44403c', skin: '#57534e', hijabi: false, scale: 0.72, speed: 56, isPet: true, petType: 'cat'
         },
         ayam: {
           name: 'Ciken', age: '1 Tahun', role: 'Ayam Halaman',
           traits: ['Rajin Mengais', 'Bangun Awal'],
-          likes: ['garden', 'eat'],
-          shirt: '#b45309', pants: '#b45309', hair: '#dc2626', skin: '#f59e0b', hijabi: false, scale: 0.64, speed: 52, isPet: true, petType: 'chicken'
+          shirt: '#b45309', pants: '#b45309', hair: '#dc2626', skin: '#f59e0b', hijabi: false, scale: 0.66, speed: 48, isPet: true, petType: 'chicken'
         },
         itik: {
           name: 'Kwek Kwek', age: '1 Tahun', role: 'Itik Halaman',
           traits: ['Ceria', 'Suka Tepi Kolam'],
-          likes: ['swim', 'eat'],
-          shirt: '#f8fafc', pants: '#f8fafc', hair: '#facc15', skin: '#fb923c', hijabi: false, scale: 0.65, speed: 50, isPet: true, petType: 'duck'
+          shirt: '#f8fafc', pants: '#f8fafc', hair: '#facc15', skin: '#fb923c', hijabi: false, scale: 0.68, speed: 46, isPet: true, petType: 'duck'
         }
       };
 
+      const DIALOGUES = {
+        couple_phase1: [
+          ['Walaupun rumah kita 1 bilik dulu, syukur sangat selesa.', 'Betul sayang, kita kumpul simpanan sikit-sikit untuk rumah besar nanti.'],
+          ['Penat kerja hari ni? Jom makan malam sama-sama.', 'Bila balik tengok rumah kemas, terus hilang penat!'],
+          ['Bulan ni simpanan kita makin bertambah!', 'Alhamdulillah, sikit lagi kita boleh ubah suai rumah.'],
+          ['Hujung minggu ni kita kemas & jemur baju sama-sama ya.', 'Setuju! Lepas tu kita rehat tengok TV.']
+        ],
+        couple_family: [
+          ['Seronok tengok anak-anak membesar dengan sihat.', 'Alhamdulillah, rumah kita makin meriah sekarang.'],
+          ['Nanti hujung minggu kita buat BBQ kat halaman nak?', 'Idea menarik! Mesti anak-anak seronok.'],
+          ['Terima kasih selalu uruskan rumah & keluarga dengan baik.', 'Sama-sama, kita saling melengkapi.'],
+          ['Malam ni kita pastikan anak-anak tidur awal ya.', 'Baik, lepas tu kita pun boleh berehat.']
+        ],
+        parent_kid: [
+          ['Dah puas main sayang? Jangan lupa minum air ya.', 'Baik! Seronok sangat main hari ni!'],
+          ['Hati-hati bermain ya, jangan berlari terlalu laju.', 'Okay, saya main elok-elok!'],
+          ['Jom makan sama-sama, makanan sedap dah siap!', 'Yey! Perut memang dah lapar ni!'],
+          ['Malam nanti tidur awal ya supaya esok bertenaga.', 'Baik, selamat malam!']
+        ],
+        kids_play: [
+          ['Jom lumba siapa sampai gelongsor dulu!', 'Hahaha, jom! Saya mesti menang!'],
+          ['Tengok Tamtam tu, comelnya dia tidur!', 'Jom kita belai Tamtam perlahan-lahan.'],
+          ['Bestnya berenang dalam kolam air sejuk ni!', 'Splash! Jom berenang pusing kolam!'],
+          ['Lepas ni kita main blok dalam Bilik Mainan pula!', 'Setuju! Jom bina istana besar!']
+        ],
+        relatives: [
+          ['Meriah sungguh Rumah Kita sekarang, sejuk mata memandang.', 'Terima kasih sudi datang melawat hujung minggu ni!'],
+          ['Cucu-cucu semua makin membesar dan aktif.', 'Seronok mereka bila Atok & TokPa datang!'],
+          ['Jemput tambah lauk lagi, masak khas untuk semua.', 'Sedap betul masakan hari ni!']
+        ]
+      };
+
+      const recentDialogueIdx = new Map();
+
       /* =========================================================================
-         4. KEADAAN PERMAINAN (GAME STATE) & EKONOMI BULANAN REALISTIK
+         4. PENJANA SPRITE 16-BIT PIXEL-ART PROSEDURAL (OFFSCREEN SPRITE CACHE)
+         ========================================================================= */
+      const spriteCache = new Map();
+
+      function bakeSprite(key, rows, palette, scale = 1) {
+        if (spriteCache.has(key)) return spriteCache.get(key);
+        const h = rows.length;
+        const w = rows[0].length;
+        const off = document.createElement('canvas');
+        off.width = w * scale;
+        off.height = h * scale;
+        const octx = off.getContext('2d');
+        for (let y = 0; y < h; y++) {
+          const line = rows[y];
+          for (let x = 0; x < w; x++) {
+            const ch = line[x];
+            const col = palette[ch];
+            if (!col) continue;
+            octx.fillStyle = col;
+            octx.fillRect(x * scale, y * scale, scale, scale);
+          }
+        }
+        spriteCache.set(key, off);
+        return off;
+      }
+
+      // Matriks Sprite Pokok Rendang 16-Bit (24x28 piksel)
+      const TREE_SPRITE = bakeSprite('tree_16bit', [
+        '........GGGGGGGG........',
+        '......GGLLLLLLLLGG......',
+        '....GGLLLLHHHHLLLLGG....',
+        '...GLLLLHHHHHHHHLLLLG...',
+        '..GLLLHHHHLLLLHHHHLLLG..',
+        '.GLLLHHHLLLLLLLLHHHLLLG.',
+        '.GLLHHLLLLGGGGLLLLHHLLG.',
+        'GLLHHLLLGGGGGGGGLLLHHLLG',
+        'GLLHLLLGGGGGGGGGGLLLHLLG',
+        'GLLLLGGGGGGGGGGGGGGLLLLG',
+        'GLLLGGGGGGGGGGGGGGGGLLLG',
+        'GLLGGGGDDDDDDDDDDGGGGLLG',
+        '.GGGGDDDDDDDDDDDDDDGGGG.',
+        '.GGDDDDDDDDDDDDDDDDDDGG.',
+        '..GDDDDDDDDDDDDDDDDDDG..',
+        '...GGDDDDDDDDDDDDDDGG...',
+        '.....GGGGGGGGGGGGGG.....',
+        '.........OOTTOO.........',
+        '.........OOTTOO.........',
+        '.........OOTTOO.........',
+        '.........OOTTOO.........',
+        '........OOOTTTOO........',
+        '.......OOOTTTTOOO.......',
+        '......OOOOOOOOOOOO......'
+      ], {
+        G: '#1b4332',
+        L: '#2d6a4f',
+        H: '#52b788',
+        D: '#143627',
+        O: '#3e2212',
+        T: '#7c4d2b'
+      }, 2);
+
+      // Matriks Sprite Basikal 16-Bit (22x14 piksel)
+      const BIKE_SPRITE = bakeSprite('bike_16bit', [
+        '.....OOO......OOO.....',
+        '......O........O......',
+        '......RRRRRRRRRR......',
+        '.....RR........RR.....',
+        '...OOOO..RRRR..OOOO...',
+        '..O....O.R..R.O....O..',
+        '.O..OO..OR..RO..OO..O.',
+        '.O.O..O.O....O.O..O.O.',
+        '.O..OO..O....O..OO..O.',
+        '..O....O......O....O..',
+        '...OOOO........OOOO...'
+      ], {
+        O: '#1e293b',
+        R: '#dc2626'
+      }, 1);
+
+      // Matriks Sprite Kereta Keluarga 16-Bit (20x32 piksel)
+      const CAR_SPRITE = bakeSprite('car_16bit', [
+        '....OOOOOOOOOOOO....',
+        '..OOBBBBBBBBBBBBOO..',
+        '.OBBHHHHHHHHHHHHBBO.',
+        '.OBBBBBBBBBBBBBBBBO.',
+        'OOBBWWWWWWWWWWWWBBOO',
+        'OOBWWWWWWWWWWWWWWBOO',
+        'OOBWWWWWWWWWWWWWWBOO',
+        'OOBBWWWWWWWWWWWWBBOO',
+        'OOBBBBBBBBBBBBBBBBOO',
+        'OOBBDDDDDDDDDDDDBBOO',
+        'OOBBDDDDDDDDDDDDBBOO',
+        'OOBBDDDDDDDDDDDDBBOO',
+        'OOBBDDDDDDDDDDDDBBOO',
+        'OOBBDDDDDDDDDDDDBBOO',
+        'OOBBDDDDDDDDDDDDBBOO',
+        'OOBBBBBBBBBBBBBBBBOO',
+        'OOBBWWWWWWWWWWWWBBOO',
+        'OOBWWWWWWWWWWWWWWBOO',
+        'OOBBWWWWWWWWWWWWBBOO',
+        '.OBBBBBBBBBBBBBBBBO.',
+        '.OBYYBBBBBBBBBBYYBO.',
+        '..OYYYYBBBBBBYYYYO..',
+        '....OOOOOOOOOOOO....'
+      ], {
+        O: '#1e293b',
+        B: '#e2e8f0',
+        H: '#ffffff',
+        D: '#cbd5e1',
+        W: '#38bdf8',
+        Y: '#fef08a'
+      }, 1.4);
+
+      /* =========================================================================
+         5. KEADAAN PERMAINAN, CUACA, ALBUM & EKONOMI BULANAN
          ========================================================================= */
       const WEEKDAYS = ['Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu', 'Ahad'];
 
       const state = {
         phase: 1,
-        savings: 1500,          // Simpanan tunai semasa (RM)
-        totalEarned: 1500,
-        dayNumber: 1,           // Hari ke-1 (1 bulan = 30 hari)
-        virtualMinutes: 7 * 60, // Bermula 7:00 AM
+        savings: 1500,
+        dayNumber: 1,
+        virtualMinutes: 7 * 60,
         lastSavedAt: Date.now(),
-        lastMonthlyBillMonth: 0,
-        autoFastForwardWork: true
+        lastBillMonth: 0,
+        autoFastForwardWork: true,
+        weather: 'sunny',
+        weatherTimer: 50,
+        memories: [
+          { stamp: 'Hari 1 · 07:00 AM', title: 'Permulaan Hidup Baharu', desc: 'Papa & Mama memulakan kehidupan berumah tangga di rumah kecil 1 bilik.' }
+        ]
       };
 
-      function getCurrentPhaseConfig() {
-        return PHASES[Math.min(PHASES.length - 1, Math.max(0, state.phase - 1))];
-      }
-
-      function getNextPhaseConfig() {
-        return state.phase < PHASES.length ? PHASES[state.phase] : null;
-      }
-
-      function getWeekdayIndex() {
-        return (state.dayNumber - 1) % 7; // 0 = Isnin .. 6 = Ahad
-      }
-
-      function getWeekdayName() {
-        return WEEKDAYS[getWeekdayIndex()];
-      }
-
-      function isWorkday() {
-        return getWeekdayIndex() < 5; // Isnin - Jumaat
-      }
-
-      function getMonthNumber() {
-        return Math.floor((state.dayNumber - 1) / 30) + 1;
-      }
-
+      function getPhaseCfg() { return PHASES[Math.min(PHASES.length - 1, Math.max(0, state.phase - 1))]; }
+      function getNextPhaseCfg() { return state.phase < PHASES.length ? PHASES[state.phase] : null; }
+      function getWeekdayIdx() { return (state.dayNumber - 1) % 7; }
+      function getWeekdayName() { return WEEKDAYS[getWeekdayIdx()]; }
+      function isWorkday() { return getWeekdayIdx() < 5; }
+      function getMonthNum() { return Math.floor((state.dayNumber - 1) / 30) + 1; }
       function getClock() {
-        const total = ((Math.floor(state.virtualMinutes) % 1440) + 1440) % 1440;
-        return {
-          h24: Math.floor(total / 60),
-          min: total % 60,
-          hourFloat: total / 60
-        };
+        const tot = ((Math.floor(state.virtualMinutes) % 1440) + 1440) % 1440;
+        return { h24: Math.floor(tot / 60), min: tot % 60, hourFloat: tot / 60 };
       }
-
       function formatClock12(h24, min) {
         const ampm = h24 >= 12 ? 'PM' : 'AM';
         let h12 = h24 % 12;
         if (h12 === 0) h12 = 12;
         return `${String(h12).padStart(2, '0')}:${String(min).padStart(2, '0')} ${ampm}`;
       }
-
-      // 8:00 AM – 6:00 PM jadual kerja Isnin–Jumaat
       function isWorkHours() {
         if (!isWorkday()) return false;
         const { hourFloat } = getClock();
         return hourFloat >= 8.0 && hourFloat < 18.0;
+      }
+
+      function recordAlbumMoment(title, desc) {
+        const { h24, min } = getClock();
+        const stamp = `Bln ${getMonthNum()} · Hari ${state.dayNumber} (${formatClock12(h24, min)})`;
+        if (state.memories.length > 0 && state.memories[0].title === title && state.memories[0].stamp === stamp) return;
+        state.memories.unshift({ stamp, title, desc });
+        if (state.memories.length > 18) state.memories.length = 18;
       }
 
       function showToast(msg) {
@@ -845,11 +902,11 @@
       }
 
       /* =========================================================================
-         5. PETA PIXEL-ART DINAMIK MENGIKUT FASA (1 BILIK -> RUMAH BESAR)
+         6. PETA DUNIA & SUSUN ATUR BILIK MENGIKUT FASA
          ========================================================================= */
       const TILE = 16;
-      const COLS = 76;
-      const ROWS = 54;
+      const COLS = 52;
+      const ROWS = 42;
       const WORLD_W = COLS * TILE;
       const WORLD_H = ROWS * TILE;
 
@@ -862,19 +919,19 @@
       const CELL_WALL = 9;
 
       const grid = new Uint8Array(COLS * ROWS);
-      const roomMap = new Array(COLS * ROWS).fill('Halaman Rumah');
       let activeRooms = [];
-      let solidBoxes = [];
+      let plotRect = { c1: 14, r1: 9, c2: 38, r2: 33 };
+      let poolRect = null;
+      let treesList = [];
+      let flowersList = [];
 
       function idx(c, r) { return r * COLS + c; }
       function inBounds(c, r) { return c >= 0 && c < COLS && r >= 0 && r < ROWS; }
 
-      function fillRect(c1, r1, c2, r2, type, roomName) {
+      function fillRect(c1, r1, c2, r2, type) {
         for (let r = r1; r <= r2; r++) {
           for (let c = c1; c <= c2; c++) {
-            if (!inBounds(c, r)) continue;
-            grid[idx(c, r)] = type;
-            if (roomName) roomMap[idx(c, r)] = roomName;
+            if (inBounds(c, r)) grid[idx(c, r)] = type;
           }
         }
       }
@@ -890,242 +947,164 @@
         }
       }
 
-      function carveDoor(c1, r1, c2, r2, floorType = CELL_WOOD) {
+      function carveDoor(c1, r1, c2, r2, type = CELL_WOOD) {
         for (let r = r1; r <= r2; r++) {
           for (let c = c1; c <= c2; c++) {
-            if (inBounds(c, r)) grid[idx(c, r)] = floorType;
+            if (inBounds(c, r)) grid[idx(c, r)] = type;
           }
         }
       }
 
-      function addSolid(c, r, w, h) {
-        solidBoxes.push({ x: c * TILE, y: r * TILE, w: w * TILE, h: h * TILE });
-      }
-
-      function buildHouseForPhase(phaseNum) {
+      function buildWorldForPhase(phaseNum) {
         grid.fill(CELL_GRASS);
-        roomMap.fill('Halaman Rumah');
         activeRooms = [];
-        solidBoxes = [];
-
-        // Jalan hadapan & pagar utama plot tanah
-        fillRect(0, 51, COLS - 1, 53, CELL_DRIVEWAY, 'Jalan Hadapan');
-        wallBox(8, 6, 67, 50);
-        carveDoor(34, 50, 41, 50, CELL_PATH);
+        poolRect = null;
 
         if (phaseNum === 1) {
-          // FASA 1: Rumah Permulaan 1 Bilik Studio + Tandas Kecil
-          activeRooms = [
-            { id: 'studio', name: 'Bilik Studio (1 Bilik)', c1: 28, r1: 20, c2: 47, r2: 35, floor: CELL_WOOD },
-            { id: 'toilet', name: 'Tandas', c1: 42, r1: 29, c2: 47, r2: 35, floor: CELL_TILE }
-          ];
-          fillRect(36, 36, 39, 49, CELL_PATH, 'Laluan Halaman');
-          fillRect(28, 20, 47, 35, CELL_WOOD, 'Bilik Studio (1 Bilik)');
-          wallBox(28, 20, 47, 35);
-          fillRect(42, 29, 47, 35, CELL_TILE, 'Tandas');
-          wallBox(42, 29, 47, 35);
-          carveDoor(37, 35, 38, 35, CELL_WOOD); // Pintu utama
-          carveDoor(42, 31, 42, 32, CELL_TILE); // Pintu tandas
+          plotRect = { c1: 14, r1: 9, c2: 38, r2: 33 };
+          fillRect(0, 35, COLS - 1, 38, CELL_DRIVEWAY);
+          fillRect(24, 27, 27, 34, CELL_PATH);
 
-          addSolid(30, 22, 5, 3); // Katil kelamin
-          addSolid(30, 29, 4, 2); // Meja makan kecil
-          addSolid(41, 21, 5, 1.5); // Kaunter dapur mini
+          activeRooms = [
+            { id: 'studio', name: 'Bilik Studio (1 Bilik)', c1: 18, r1: 14, c2: 34, r2: 26, floor: CELL_WOOD },
+            { id: 'toilet', name: 'Tandas', c1: 29, r1: 21, c2: 34, r2: 26, floor: CELL_TILE }
+          ];
+          fillRect(18, 14, 34, 26, CELL_WOOD);
+          wallBox(18, 14, 34, 26);
+          fillRect(29, 21, 34, 26, CELL_TILE);
+          wallBox(29, 21, 34, 26);
+          carveDoor(25, 26, 26, 26, CELL_WOOD);
+          carveDoor(29, 23, 29, 24, CELL_TILE);
+
+          treesList = [{ c: 12, r: 9 }, { c: 39, r: 10 }, { c: 12, r: 29 }, { c: 39, r: 30 }];
+          flowersList = [{ c: 17, r: 28 }, { c: 18, r: 28 }, { c: 30, r: 28 }, { c: 31, r: 28 }, { c: 32, r: 28 }];
         } else if (phaseNum === 2) {
-          // FASA 2: Anak Pertama (Isaac) — Bilik Tidur, Ruang Tamu, Dapur & Parkir Kereta
+          plotRect = { c1: 10, r1: 7, c2: 42, r2: 36 };
+          fillRect(0, 38, COLS - 1, 41, CELL_DRIVEWAY);
+          fillRect(30, 29, 36, 37, CELL_DRIVEWAY);
+          fillRect(22, 29, 25, 37, CELL_PATH);
+
           activeRooms = [
-            { id: 'bedroom', name: 'Bilik Tidur & Bayi', c1: 22, r1: 15, c2: 38, r2: 26, floor: CELL_WOOD },
-            { id: 'kitchen', name: 'Dapur & Ruang Makan', c1: 38, r1: 15, c2: 53, r2: 26, floor: CELL_TILE },
-            { id: 'living',  name: 'Ruang Tamu', c1: 22, r1: 26, c2: 44, r2: 37, floor: CELL_WOOD },
-            { id: 'toilet',  name: 'Tandas & Bilik Mandi', c1: 44, r1: 26, c2: 53, r2: 37, floor: CELL_TILE }
+            { id: 'bedroom', name: 'Bilik Tidur & Bayi', c1: 14, r1: 11, c2: 26, r2: 19, floor: CELL_WOOD },
+            { id: 'kitchen', name: 'Dapur & Makan', c1: 26, r1: 11, c2: 38, r2: 19, floor: CELL_TILE },
+            { id: 'living',  name: 'Ruang Tamu', c1: 14, r1: 19, c2: 30, r2: 28, floor: CELL_WOOD },
+            { id: 'toilet',  name: 'Bilik Mandi', c1: 30, r1: 19, c2: 38, r2: 28, floor: CELL_TILE }
           ];
-          fillRect(15, 38, 22, 49, CELL_DRIVEWAY, 'Parkir Kereta');
-          carveDoor(16, 50, 21, 50, CELL_DRIVEWAY);
-          fillRect(32, 38, 35, 49, CELL_PATH, 'Laluan Halaman');
+          activeRooms.forEach(rm => { fillRect(rm.c1, rm.r1, rm.c2, rm.r2, rm.floor); wallBox(rm.c1, rm.r1, rm.c2, rm.r2); });
+          carveDoor(23, 28, 24, 28, CELL_WOOD);
+          carveDoor(20, 19, 22, 19, CELL_WOOD);
+          carveDoor(26, 14, 26, 16, CELL_WOOD);
+          carveDoor(30, 22, 30, 24, CELL_TILE);
 
-          activeRooms.forEach(rm => {
-            fillRect(rm.c1, rm.r1, rm.c2, rm.r2, rm.floor, rm.name);
-            wallBox(rm.c1, rm.r1, rm.c2, rm.r2);
-          });
-          carveDoor(32, 37, 34, 37, CELL_WOOD);
-          carveDoor(30, 26, 32, 26, CELL_WOOD);
-          carveDoor(38, 20, 38, 22, CELL_WOOD);
-          carveDoor(44, 30, 44, 32, CELL_TILE);
-
-          addSolid(24, 17, 5, 3); // Katil utama
-          addSolid(32, 17, 3, 2); // Katil bayi Isaac
-          addSolid(42, 20, 6, 2); // Meja makan
-          addSolid(24, 32, 6, 1.5); // Sofa ruang tamu
+          treesList = [{ c: 8, r: 8 }, { c: 43, r: 8 }, { c: 8, r: 24 }, { c: 43, r: 24 }, { c: 8, r: 34 }, { c: 43, r: 34 }];
+          flowersList = [{ c: 16, r: 31 }, { c: 17, r: 31 }, { c: 18, r: 31 }, { c: 27, r: 31 }, { c: 28, r: 31 }];
         } else if (phaseNum === 3) {
-          // FASA 3: 2 Anak (Isaac & Hayyan) + Tamtam + Bilik Anak & Taman Permainan
+          plotRect = { c1: 7, r1: 5, c2: 45, r2: 38 };
+          fillRect(0, 40, COLS - 1, 41, CELL_DRIVEWAY);
+          fillRect(28, 30, 35, 39, CELL_DRIVEWAY);
+          fillRect(21, 30, 24, 39, CELL_PATH);
+
           activeRooms = [
-            { id: 'bedroom',  name: 'Bilik Tidur Utama', c1: 18, r1: 13, c2: 34, r2: 24, floor: CELL_WOOD },
-            { id: 'kidsRoom', name: 'Bilik Tidur Anak', c1: 34, r1: 13, c2: 48, r2: 24, floor: CELL_WOOD },
-            { id: 'kitchen',  name: 'Dapur & Ruang Makan', c1: 48, r1: 13, c2: 61, r2: 24, floor: CELL_TILE },
-            { id: 'living',   name: 'Ruang Tamu', c1: 18, r1: 24, c2: 43, r2: 36, floor: CELL_WOOD },
-            { id: 'bathroom', name: 'Bilik Mandi & Tandas', c1: 43, r1: 24, c2: 61, r2: 36, floor: CELL_TILE }
+            { id: 'bedroom',  name: 'Bilik Tidur Utama', c1: 10, r1: 8, c2: 22, r2: 17, floor: CELL_WOOD },
+            { id: 'kidsRoom', name: 'Bilik Anak-Anak', c1: 22, r1: 8, c2: 33, r2: 17, floor: CELL_WOOD },
+            { id: 'kitchen',  name: 'Dapur & Makan', c1: 33, r1: 8, c2: 42, r2: 17, floor: CELL_TILE },
+            { id: 'living',   name: 'Ruang Tamu', c1: 10, r1: 17, c2: 30, r2: 28, floor: CELL_WOOD },
+            { id: 'bathroom', name: 'Bilik Mandi & Tandas', c1: 30, r1: 17, c2: 42, r2: 28, floor: CELL_TILE }
           ];
-          fillRect(13, 37, 21, 49, CELL_DRIVEWAY, 'Parkir Kereta');
-          carveDoor(14, 50, 20, 50, CELL_DRIVEWAY);
-          fillRect(29, 37, 33, 49, CELL_PATH, 'Laluan Halaman');
+          activeRooms.forEach(rm => { fillRect(rm.c1, rm.r1, rm.c2, rm.r2, rm.floor); wallBox(rm.c1, rm.r1, rm.c2, rm.r2); });
+          carveDoor(22, 28, 23, 28, CELL_WOOD);
+          carveDoor(16, 17, 18, 17, CELL_WOOD);
+          carveDoor(26, 17, 28, 17, CELL_WOOD);
+          carveDoor(33, 12, 33, 14, CELL_WOOD);
+          carveDoor(30, 21, 30, 23, CELL_TILE);
 
-          activeRooms.forEach(rm => {
-            fillRect(rm.c1, rm.r1, rm.c2, rm.r2, rm.floor, rm.name);
-            wallBox(rm.c1, rm.r1, rm.c2, rm.r2);
-          });
-          carveDoor(30, 36, 32, 36, CELL_WOOD);
-          carveDoor(25, 24, 27, 24, CELL_WOOD);
-          carveDoor(38, 24, 40, 24, CELL_WOOD);
-          carveDoor(48, 18, 48, 20, CELL_WOOD);
-          carveDoor(43, 29, 43, 31, CELL_TILE);
-
-          addSolid(20, 15, 5, 3);
-          addSolid(36, 15, 4, 2.5);
-          addSolid(42, 15, 4, 2.5);
-          addSolid(51, 18, 6, 2);
-          addSolid(21, 30, 7, 1.5);
+          treesList = [{ c: 5, r: 6 }, { c: 46, r: 6 }, { c: 5, r: 22 }, { c: 46, r: 22 }, { c: 5, r: 35 }, { c: 46, r: 35 }];
+          flowersList = [{ c: 18, r: 31 }, { c: 19, r: 31 }, { c: 26, r: 31 }, { c: 27, r: 31 }];
         } else {
-          // FASA 4: Rumah Impian & Keluarga Besar (Banglo + WFH + Kolam Renang)
+          plotRect = { c1: 4, r1: 3, c2: 48, r2: 40 };
+          fillRect(0, 41, COLS - 1, 41, CELL_DRIVEWAY);
+          fillRect(8, 29, 15, 40, CELL_DRIVEWAY);
+          fillRect(23, 29, 26, 40, CELL_PATH);
+          poolRect = { c1: 36, r1: 31, c2: 45, r2: 38 };
+          fillRect(poolRect.c1, poolRect.r1, poolRect.c2, poolRect.r2, CELL_POOL);
+
           activeRooms = [
-            { id: 'bedroom',  name: 'Bilik Tidur Utama', c1: 15, r1: 11, c2: 31, r2: 22, floor: CELL_WOOD },
-            { id: 'kidsRoom', name: 'Bilik Anak-Anak', c1: 31, r1: 11, c2: 46, r2: 22, floor: CELL_WOOD },
-            { id: 'playroom', name: 'Bilik Mainan', c1: 46, r1: 11, c2: 62, r2: 22, floor: CELL_WOOD },
-            { id: 'office',   name: 'Pejabat WFH', c1: 15, r1: 22, c2: 27, r2: 35, floor: CELL_WOOD },
-            { id: 'living',   name: 'Ruang Tamu', c1: 27, r1: 22, c2: 44, r2: 35, floor: CELL_WOOD },
-            { id: 'kitchen',  name: 'Dapur & Ruang Makan', c1: 44, r1: 22, c2: 55, r2: 35, floor: CELL_TILE },
-            { id: 'bathroom', name: 'Bilik Mandi & Tandas', c1: 55, r1: 22, c2: 62, r2: 35, floor: CELL_TILE }
+            { id: 'bedroom',  name: 'Bilik Tidur Utama', c1: 8, r1: 6, c2: 20, r2: 15, floor: CELL_WOOD },
+            { id: 'kidsRoom', name: 'Bilik Anak-Anak', c1: 20, r1: 6, c2: 32, r2: 15, floor: CELL_WOOD },
+            { id: 'playroom', name: 'Bilik Mainan', c1: 32, r1: 6, c2: 44, r2: 15, floor: CELL_WOOD },
+            { id: 'office',   name: 'Pejabat WFH', c1: 8, r1: 15, c2: 18, r2: 27, floor: CELL_WOOD },
+            { id: 'living',   name: 'Ruang Tamu', c1: 18, r1: 15, c2: 31, r2: 27, floor: CELL_WOOD },
+            { id: 'kitchen',  name: 'Dapur & Makan', c1: 31, r1: 15, c2: 39, r2: 27, floor: CELL_TILE },
+            { id: 'bathroom', name: 'Bilik Mandi', c1: 39, r1: 15, c2: 44, r2: 27, floor: CELL_TILE }
           ];
-          fillRect(12, 36, 20, 49, CELL_DRIVEWAY, 'Parkir Kereta');
-          carveDoor(13, 50, 19, 50, CELL_DRIVEWAY);
-          fillRect(34, 36, 37, 49, CELL_PATH, 'Laluan Halaman');
-          fillRect(50, 39, 62, 47, CELL_POOL, 'Kolam Renang');
+          activeRooms.forEach(rm => { fillRect(rm.c1, rm.r1, rm.c2, rm.r2, rm.floor); wallBox(rm.c1, rm.r1, rm.c2, rm.r2); });
+          carveDoor(24, 27, 25, 27, CELL_WOOD);
+          carveDoor(18, 20, 18, 22, CELL_WOOD);
+          carveDoor(13, 15, 15, 15, CELL_WOOD);
+          carveDoor(25, 15, 27, 15, CELL_WOOD);
+          carveDoor(32, 10, 32, 12, CELL_WOOD);
+          carveDoor(31, 20, 31, 22, CELL_TILE);
+          carveDoor(39, 20, 39, 22, CELL_TILE);
 
-          activeRooms.forEach(rm => {
-            fillRect(rm.c1, rm.r1, rm.c2, rm.r2, rm.floor, rm.name);
-            wallBox(rm.c1, rm.r1, rm.c2, rm.r2);
-          });
-          carveDoor(34, 35, 36, 35, CELL_WOOD);
-          carveDoor(27, 27, 27, 29, CELL_WOOD);
-          carveDoor(22, 22, 24, 22, CELL_WOOD);
-          carveDoor(36, 22, 38, 22, CELL_WOOD);
-          carveDoor(46, 16, 46, 18, CELL_WOOD);
-          carveDoor(44, 27, 44, 29, CELL_TILE);
-          carveDoor(55, 27, 55, 29, CELL_TILE);
-
-          addSolid(17, 13, 5, 3);
-          addSolid(33, 13, 4, 2.5);
-          addSolid(39, 13, 4, 2.5);
-          addSolid(17, 29, 4, 1.5);
-          addSolid(29, 29, 7, 1.5);
-          addSolid(46, 27, 6, 2);
+          treesList = [{ c: 2, r: 4 }, { c: 49, r: 4 }, { c: 2, r: 20 }, { c: 49, r: 20 }, { c: 2, r: 35 }, { c: 49, r: 35 }];
+          flowersList = [{ c: 17, r: 30 }, { c: 18, r: 30 }, { c: 28, r: 30 }, { c: 29, r: 30 }];
         }
       }
 
       /* =========================================================================
-         6. WATAK, KEPERLUAN, HUBUNGAN & KEJIRANAN PELAWAT
+         7. WATAK, AKTIVITI, TIDUR BERSAMA, BERENANG & DIALOG
          ========================================================================= */
       const characters = Object.keys(PROFILES).map((id, i) => {
         const p = PROFILES[id];
         return {
-          id,
-          name: p.name,
-          age: p.age,
-          role: p.role,
-          traits: p.traits,
-          likes: p.likes,
-          shirtColor: p.shirt,
-          pantsColor: p.pants,
-          hairColor: p.hair,
-          skinColor: p.skin,
-          hijabi: p.hijabi,
-          scale: p.scale,
-          speed: p.speed,
-          isPet: !!p.isPet,
-          petType: p.petType || null,
-          active: false,
-          visible: false,
-          atWork: false,
-          x: (34 + (i % 6)) * TILE,
-          y: (28 + (i % 4)) * TILE,
-          facing: 1,
-          targetX: null,
-          targetY: null,
-          activity: 'Berehat di rumah',
-          activityKey: 'rest',
-          thought: '',
-          actionMode: 'idle',
-          timer: 4 + (i % 4),
-          animPhase: i * 0.7,
-          mood: 0.85,
-          needs: { lapar: 20, tenaga: 85, hiburan: 80, sosial: 80, kebersihan: 90 },
+          id, name: p.name, age: p.age, role: p.role, traits: p.traits,
+          shirtColor: p.shirt, pantsColor: p.pants, hairColor: p.hair, skinColor: p.skin,
+          hijabi: p.hijabi, glasses: !!p.glasses, scale: p.scale, speed: p.speed,
+          isPet: !!p.isPet, petType: p.petType || null,
+          active: false, visible: false, atWork: false,
+          x: 25 * TILE, y: 20 * TILE, facing: 1,
+          targetX: null, targetY: null,
+          activity: 'Berehat di rumah', activityKey: 'rest',
+          thought: '', actionMode: 'idle',
+          timer: 4 + (i % 4), animPhase: i * 0.8,
+          needs: { lapar: 18, tenaga: 88, hiburan: 84, sosial: 85 },
           memory: []
         };
       });
 
       let selectedCharId = 'papa';
       const activeBubbles = [];
+      let chatCooldown = 0;
 
-      function addMemory(ch, text) {
-        if (!ch.memory) ch.memory = [];
+      function addCharMemory(ch, text) {
         const { h24, min } = getClock();
-        const entry = `[${formatClock12(h24, min)}] ${text}`;
-        if (ch.memory[0] === entry) return;
-        ch.memory.unshift(entry);
+        const stamp = `[${formatClock12(h24, min)}] ${text}`;
+        if (ch.memory[0] === stamp) return;
+        ch.memory.unshift(stamp);
         if (ch.memory.length > 7) ch.memory.length = 7;
       }
 
-      function spawnBubble(ch, text, duration = 2.8) {
+      function spawnBubble(ch, text, duration = 3.0) {
         if (!ch || !ch.active || !ch.visible) return;
         const idxB = activeBubbles.findIndex(b => b.id === ch.id);
         if (idxB !== -1) activeBubbles.splice(idxB, 1);
         activeBubbles.push({ id: ch.id, text, ttl: duration });
       }
 
-      function generateThought(ch) {
-        if (ch.atWork) return 'Sedang bekerja (8:00 AM – 6:00 PM) demi masa depan keluarga.';
-        if (ch.isPet) {
-          if (ch.id === 'kucing') return 'Meow~ Tamtam suka rumah besar yang selesa ni!';
-          if (ch.id === 'ayam') return 'Kokok! Banyak ruang untuk mengais di halaman.';
-          return 'Kwek kwek! Seronok berjalan dekat kolam!';
-        }
-        const map = {
-          papa: [
-            'Syukur rezeki keluarga makin bertambah setiap bulan.',
-            'Tak sabar nak kumpul simpanan untuk besarkan lagi rumah kita.',
-            'Seronok meluangkan masa bersama Mama & keluarga selepas kerja.'
-          ],
-          mama: [
-            'Rumah kemas dan selesa buat hati tenang.',
-            'Seronok tengok keluarga kita membesar langkah demi langkah.',
-            'Jom siapkan hidangan sedap untuk keluarga hari ini.'
-          ],
-          isaac: [
-            'Seronoknya ada bilik sendiri dan taman permainan!',
-            'Papa & Mama baik sangat, jom main sama-sama!'
-          ],
-          hayyan: [
-            'Tamtam comel! Jom main dengan Tamtam dekat halaman.',
-            'Bestnya rumah baru kita makin luas!'
-          ]
-        };
-        const pool = map[ch.id] || [`Seronok meluangkan masa bersama keluarga di Rumah Kita.`];
-        return pool[Math.floor(Math.random() * pool.length)];
-      }
-
-      function syncUnlockedRoster() {
-        const cfg = getCurrentPhaseConfig();
-        const isWeekend = !isWorkday();
+      function syncActiveCharacters() {
+        const cfg = getPhaseCfg();
+        const weekend = !isWorkday();
         const { hourFloat } = getClock();
-        const visitorIds = ['atok', 'atok_bas', 'tokpa', 'tokma', 'mummy_ngah', 'zaef', 'alina'];
+        const visitors = ['atok', 'atok_bas', 'tokpa', 'tokma', 'mummy_ngah', 'zaef', 'alina'];
 
         characters.forEach(ch => {
-          if (cfg.membersUnlocked.includes(ch.id)) {
+          if (cfg.unlocked.includes(ch.id)) {
             ch.active = true;
             if (!ch.atWork) ch.visible = true;
-          } else if (state.phase === 4 && visitorIds.includes(ch.id)) {
-            // Fasa 4: Saudara-mara datang melawat pada hujung minggu (9 AM - 8 PM)
-            const visiting = isWeekend && hourFloat >= 9.0 && hourFloat < 20.0;
-            ch.active = visiting;
-            ch.visible = visiting;
+          } else if (state.phase === 4 && visitors.includes(ch.id)) {
+            const visitNow = weekend && hourFloat >= 9.0 && hourFloat < 20.0;
+            ch.active = visitNow;
+            ch.visible = visitNow;
           } else {
             ch.active = false;
             ch.visible = false;
@@ -1133,306 +1112,335 @@
         });
       }
 
-      function getRoomCenterForPhase(key) {
+      function getSpot(key, chId) {
         if (state.phase === 1) {
-          const spots = {
-            sleep: { x: 32 * TILE, y: 26 * TILE, label: 'Tidur di Bilik Studio' },
-            cook:  { x: 43 * TILE, y: 24 * TILE, label: 'Memasak di Dapur Mini' },
-            eat:   { x: 32 * TILE, y: 28 * TILE, label: 'Makan bersama pasangan' },
-            tv:    { x: 37 * TILE, y: 26 * TILE, label: 'Menonton TV & berbual santai' },
-            hygiene:{ x: 44 * TILE, y: 32 * TILE, label: 'Membersihkan diri di Tandas' },
-            garden:{ x: 36 * TILE, y: 42 * TILE, label: 'Mengambil angin di halaman kecil' }
+          const map = {
+            sleep:  { x: (chId === 'papa' ? 20.5 : 22.0) * TILE, y: 16.5 * TILE, label: 'Tidur lena bersama pasangan' },
+            cook:   { x: 31.5 * TILE, y: 17.5 * TILE, label: 'Memasak di dapur mini' },
+            eat:    { x: (chId === 'papa' ? 20.5 : 22.5) * TILE, y: 22.5 * TILE, label: 'Makan bersama di meja' },
+            tv:     { x: (chId === 'papa' ? 24.8 : 26.5) * TILE, y: 19.5 * TILE, label: 'Berbual & berehat di bilik studio' },
+            hygiene:{ x: 31.5 * TILE, y: 23.5 * TILE, label: 'Membersihkan diri di tandas' },
+            garden: { x: 24 * TILE, y: 30 * TILE, label: 'Mengambil angin di halaman' }
           };
-          return spots[key] || spots.tv;
+          return map[key] || map.tv;
         }
         if (state.phase === 2) {
-          const spots = {
-            sleep: { x: 27 * TILE, y: 21 * TILE, label: 'Tidur di Bilik Tidur' },
-            cook:  { x: 46 * TILE, y: 18 * TILE, label: 'Menyediakan hidangan di Dapur' },
-            eat:   { x: 44 * TILE, y: 23 * TILE, label: 'Makan bersama di Ruang Makan' },
-            tv:    { x: 28 * TILE, y: 29 * TILE, label: 'Melayan Isaac di Ruang Tamu' },
-            care_kids: { x: 33 * TILE, y: 21 * TILE, label: 'Menjaga Isaac di katil bayi' },
-            hygiene:{ x: 48 * TILE, y: 31 * TILE, label: 'Membersihkan diri di Bilik Mandi' },
-            garden:{ x: 33 * TILE, y: 43 * TILE, label: 'Bersiar di halaman rumah' }
+          const map = {
+            sleep:     { x: (chId === 'papa' ? 16.5 : chId === 'mama' ? 18.0 : 23.0) * TILE, y: 13.5 * TILE, label: 'Tidur malam di bilik tidur' },
+            cook:      { x: 32 * TILE, y: 13.5 * TILE, label: 'Menyediakan hidangan di dapur' },
+            eat:       { x: 31 * TILE, y: 16.5 * TILE, label: 'Makan bersama keluarga' },
+            tv:        { x: 21 * TILE, y: 23 * TILE, label: 'Melayan Isaac di Ruang Tamu' },
+            care_kids: { x: 23.0 * TILE, y: 14.5 * TILE, label: 'Menjaga Isaac di katil bayi' },
+            hygiene:   { x: 34 * TILE, y: 23 * TILE, label: 'Mandi di Bilik Mandi' },
+            garden:    { x: 23 * TILE, y: 32 * TILE, label: 'Bersiar di halaman rumah' }
           };
-          return spots[key] || spots.tv;
+          return map[key] || map.tv;
         }
         if (state.phase === 3) {
-          const spots = {
-            sleep: { x: 23 * TILE, y: 19 * TILE, label: 'Tidur di Bilik Tidur Utama' },
-            cook:  { x: 54 * TILE, y: 16 * TILE, label: 'Memasak di Dapur' },
-            eat:   { x: 53 * TILE, y: 21 * TILE, label: 'Makan bersama keluarga' },
-            tv:    { x: 26 * TILE, y: 27 * TILE, label: 'Menonton TV di Ruang Tamu' },
-            slide: { x: 42 * TILE, y: 43 * TILE, label: 'Bermain di taman permainan' },
-            pets:  { x: 36 * TILE, y: 44 * TILE, label: 'Bermain dengan Tamtam (Kucing)' },
-            hygiene:{ x: 50 * TILE, y: 30 * TILE, label: 'Mandi di Bilik Mandi' }
+          const map = {
+            sleep:  { x: (chId === 'papa' ? 12.5 : chId === 'mama' ? 14.0 : chId === 'isaac' ? 24.5 : 29.5) * TILE, y: 10.5 * TILE, label: 'Tidur lena di katil' },
+            cook:   { x: 37 * TILE, y: 10.5 * TILE, label: 'Memasak untuk anak-anak' },
+            eat:    { x: 36 * TILE, y: 14.5 * TILE, label: 'Makan malam bersama keluarga' },
+            tv:     { x: 19 * TILE, y: 22 * TILE, label: 'Menonton TV di Ruang Tamu' },
+            slide:  { x: 13 * TILE, y: 33 * TILE, label: 'Bermain gelongsor & buaian' },
+            pets:   { x: 17 * TILE, y: 34 * TILE, label: 'Bermain bersama Tamtam (Kucing)' },
+            hygiene:{ x: 36 * TILE, y: 22 * TILE, label: 'Mandi di Bilik Mandi' }
           };
-          return spots[key] || spots.tv;
+          return map[key] || map.tv;
         }
-        // Fasa 4
-        const spots = {
-          sleep:    { x: 20 * TILE, y: 17 * TILE, label: 'Tidur di Bilik Tidur Utama' },
-          work:     { x: 20 * TILE, y: 26 * TILE, label: 'Menyemak tugasan di Pejabat WFH' },
-          cook:     { x: 49 * TILE, y: 25 * TILE, label: 'Menyediakan jamuan di Dapur' },
-          eat:      { x: 48 * TILE, y: 31 * TILE, label: 'Makan bersama keluarga besar' },
-          tv:       { x: 34 * TILE, y: 26 * TILE, label: 'Berbual mesra di Ruang Tamu' },
-          playroom: { x: 53 * TILE, y: 16 * TILE, label: 'Bermain di Bilik Mainan' },
-          swim:     { x: 55 * TILE, y: 43 * TILE, label: 'Berenang di Kolam Renang' },
-          slide:    { x: 41 * TILE, y: 43 * TILE, label: 'Bermain di taman permainan' },
-          pets:     { x: 26 * TILE, y: 44 * TILE, label: 'Membelai haiwan halaman' },
-          hygiene:  { x: 58 * TILE, y: 28 * TILE, label: 'Mandi di Bilik Mandi' }
+        const map = {
+          sleep:    { x: (chId === 'papa' ? 10.5 : chId === 'mama' ? 12.0 : chId === 'isaac' ? 22.5 : 28.5) * TILE, y: 8.5 * TILE, label: 'Tidur nyenyak di katil' },
+          work:     { x: 12.5 * TILE, y: 20 * TILE, label: 'Menyemak tugasan di Pejabat WFH' },
+          cook:     { x: 35 * TILE, y: 18 * TILE, label: 'Menyediakan jamuan di Dapur' },
+          eat:      { x: 34.5 * TILE, y: 23 * TILE, label: 'Makan bersama keluarga besar' },
+          tv:       { x: 24 * TILE, y: 21 * TILE, label: 'Berbual mesra di Ruang Tamu' },
+          playroom: { x: 38 * TILE, y: 10.5 * TILE, label: 'Bermain bersama di Bilik Mainan' },
+          swim:     { x: (38 + (Math.abs(chId.charCodeAt(0)) % 6)) * TILE, y: 34.5 * TILE, label: 'Berenang gembira di Kolam Renang' },
+          slide:    { x: 29 * TILE, y: 33 * TILE, label: 'Bermain gelongsor & kejar-kejar' },
+          pets:     { x: 18 * TILE, y: 34 * TILE, label: 'Membelai haiwan halaman' },
+          hygiene:  { x: 41.5 * TILE, y: 21 * TILE, label: 'Mandi di Bilik Mandi' }
         };
-        return spots[key] || spots.tv;
+        return map[key] || map.tv;
       }
 
-      function pickNextActivity(ch) {
+      function chooseNextActivity(ch) {
         if (!ch.active || ch.atWork) return;
         const { hourFloat } = getClock();
-        const isNight = hourFloat >= 22.0 || hourFloat < 6.0;
+        const isKid = ['isaac', 'hayyan', 'zaef', 'alina'].includes(ch.id);
+        const bedHour = isKid ? 21.0 : 22.5;
+        const isSleepTime = hourFloat >= bedHour || hourFloat < 6.0;
 
-        if (isNight && !ch.isPet) {
-          const sp = getRoomCenterForPhase('sleep');
-          ch.targetX = sp.x + (Math.random() - 0.5) * 24;
-          ch.targetY = sp.y + (Math.random() - 0.5) * 16;
+        if (state.weather === 'rain' && !ch.isPet && !isSleepTime) {
+          const indoorKey = isKid && state.phase === 4 ? 'playroom' : 'tv';
+          const sp = getSpot(indoorKey, ch.id);
+          ch.targetX = sp.x + (Math.random() - 0.5) * 16;
+          ch.targetY = sp.y + (Math.random() - 0.5) * 14;
+          ch.activity = 'Berteduh di dalam rumah semasa hujan';
+          ch.activityKey = indoorKey;
+          ch.actionMode = 'idle';
+          ch.timer = 8;
+          ch.thought = 'Hujan di luar, seronok duduk hangat dalam rumah.';
+          return;
+        }
+
+        if (isSleepTime && !ch.isPet) {
+          const sp = getSpot('sleep', ch.id);
+          ch.targetX = sp.x;
+          ch.targetY = sp.y;
           ch.activity = sp.label;
           ch.activityKey = 'sleep';
           ch.actionMode = 'sleep';
-          ch.timer = 10;
+          ch.timer = 12;
           ch.thought = 'Zzz... tidur lena memulihkan tenaga.';
           return;
         }
 
         if (ch.isPet) {
-          const petKeys = state.phase === 4 ? ['pets', 'swim', 'slide'] : ['pets', 'tv'];
-          const k = petKeys[Math.floor(Math.random() * petKeys.length)];
-          const sp = getRoomCenterForPhase(k);
-          ch.targetX = sp.x + (Math.random() - 0.5) * 48;
-          ch.targetY = sp.y + (Math.random() - 0.5) * 32;
-          ch.activity = ch.id === 'kucing' ? 'Bermanja & meronda sekitar rumah' : 'Mengais & berjalan di halaman';
+          const petKeys = state.phase === 4 ? ['pets', 'slide'] : ['pets', 'tv'];
+          const sp = getSpot(petKeys[Math.floor(Math.random() * petKeys.length)], ch.id);
+          ch.targetX = sp.x + (Math.random() - 0.5) * 28;
+          ch.targetY = sp.y + (Math.random() - 0.5) * 20;
+          ch.activity = ch.id === 'kucing' ? 'Bermanja & meronda sekitar rumah' : 'Mengais halaman dengan ceria';
           ch.activityKey = 'pets';
           ch.actionMode = 'walk';
-          ch.timer = 6 + Math.random() * 5;
-          ch.thought = generateThought(ch);
+          ch.timer = 6 + Math.random() * 4;
+          ch.thought = ch.id === 'kucing' ? 'Meow~ Suka rumah ni!' : 'Kokok / Kwek!';
           return;
         }
 
-        const isKid = ch.id === 'isaac' || ch.id === 'hayyan' || ch.id === 'zaef' || ch.id === 'alina';
-        let keys = ['tv', 'eat', 'cook', 'hygiene', 'garden'];
-        if (state.phase === 2) keys = isKid ? ['care_kids', 'tv', 'eat'] : ['cook', 'eat', 'tv', 'care_kids', 'hygiene', 'garden'];
-        if (state.phase === 3) keys = isKid ? ['slide', 'pets', 'eat', 'tv'] : ['cook', 'eat', 'tv', 'pets', 'hygiene'];
-        if (state.phase === 4) keys = isKid ? ['playroom', 'swim', 'slide', 'pets', 'eat'] : ['work', 'cook', 'eat', 'tv', 'swim', 'hygiene'];
+        let pool = ['tv', 'eat', 'cook', 'hygiene', 'garden'];
+        if (state.phase === 2) pool = isKid ? ['care_kids', 'tv', 'eat'] : ['cook', 'eat', 'tv', 'care_kids', 'hygiene'];
+        if (state.phase === 3) pool = isKid ? ['slide', 'pets', 'eat', 'tv'] : ['cook', 'eat', 'tv', 'pets', 'hygiene'];
+        if (state.phase === 4) pool = isKid ? ['playroom', 'swim', 'slide', 'pets', 'eat'] : ['work', 'cook', 'eat', 'tv', 'swim', 'hygiene'];
 
-        // Waktu makan utama
         if ((hourFloat >= 7 && hourFloat < 7.9) || (hourFloat >= 19 && hourFloat < 20)) {
-          keys = ['eat', 'cook'];
+          pool = ['eat', 'cook'];
         }
 
-        const chosen = keys[Math.floor(Math.random() * keys.length)];
-        const sp = getRoomCenterForPhase(chosen);
-        ch.targetX = sp.x + (Math.random() - 0.5) * 28;
-        ch.targetY = sp.y + (Math.random() - 0.5) * 20;
+        const key = pool[Math.floor(Math.random() * pool.length)];
+        const sp = getSpot(key, ch.id);
+        ch.targetX = sp.x + (Math.random() - 0.5) * 14;
+        ch.targetY = sp.y + (Math.random() - 0.5) * 12;
         ch.activity = sp.label;
-        ch.activityKey = chosen;
-        ch.actionMode = chosen === 'eat' ? 'eat' : 'walk';
+        ch.activityKey = key;
+        ch.actionMode = key === 'eat' ? 'eat' : key === 'swim' ? 'swim' : 'walk';
         ch.timer = 7 + Math.random() * 6;
-        ch.thought = generateThought(ch);
-        addMemory(ch, sp.label);
+        ch.thought = `Sedang ${sp.label.toLowerCase()}.`;
+        addCharMemory(ch, sp.label);
+      }
+
+      function triggerNaturalChat() {
+        const awake = characters.filter(c => c.active && c.visible && !c.atWork && !c.isPet && c.actionMode !== 'sleep');
+        if (awake.length < 2) return;
+
+        for (let i = 0; i < awake.length; i++) {
+          for (let j = i + 1; j < awake.length; j++) {
+            const a = awake[i];
+            const b = awake[j];
+            if (Math.hypot(a.x - b.x, a.y - b.y) > 48) continue;
+
+            const pairKey = [a.id, b.id].sort().join('_');
+            const isCouple = (a.id === 'papa' && b.id === 'mama') || (a.id === 'mama' && b.id === 'papa');
+            const kids = ['isaac', 'hayyan', 'zaef', 'alina'];
+            const isBothKids = kids.includes(a.id) && kids.includes(b.id);
+            const isOneKid = kids.includes(a.id) || kids.includes(b.id);
+
+            let bank = DIALOGUES.relatives;
+            if (isCouple) bank = state.phase === 1 ? DIALOGUES.couple_phase1 : DIALOGUES.couple_family;
+            else if (isBothKids) bank = DIALOGUES.kids_play;
+            else if (isOneKid) bank = DIALOGUES.parent_kid;
+
+            const lastIdx = recentDialogueIdx.get(pairKey);
+            let pickIdx = Math.floor(Math.random() * bank.length);
+            if (pickIdx === lastIdx && bank.length > 1) pickIdx = (pickIdx + 1) % bank.length;
+            recentDialogueIdx.set(pairKey, pickIdx);
+
+            const [line1, line2] = bank[pickIdx];
+            spawnBubble(a, line1, 3.2);
+            setTimeout(() => spawnBubble(b, line2, 3.2), 1600);
+            playSfx('chat');
+            return;
+          }
+        }
       }
 
       /* =========================================================================
-         7. SIMULASI KEWANGAN BULANAN & RUTIN KERJA 8:00 AM – 6:00 PM
+         8. EKONOMI BULANAN, NAIK TARAF & OFFLINE CATCH-UP
          ========================================================================= */
-      function processNewDayEconomy(newDayNum) {
-        const cfg = getCurrentPhaseConfig();
-        const prevWeekdayIdx = (newDayNum - 2) % 7;
-        const wasWorkday = prevWeekdayIdx >= 0 && prevWeekdayIdx < 5;
-
-        // Gaji harian dikira daripada gaji bulanan (22 hari bekerja sebulan)
-        if (wasWorkday) {
-          const dailyIncome = Math.round((cfg.papaSalaryMonthly + cfg.mamaSalaryMonthly) / 22);
-          state.savings += dailyIncome;
-          state.totalEarned += dailyIncome;
-          setTicker(`💼 Hari ${newDayNum}: Papa & Mama menerima gaji harian +RM${dailyIncome} (Simpanan: RM${state.savings.toLocaleString()}).`);
+      function processNewDay(newDay) {
+        const cfg = getPhaseCfg();
+        const prevIdx = (newDay - 2) % 7;
+        if (prevIdx >= 0 && prevIdx < 5) {
+          const dailySalary = Math.round((cfg.papaSalary + cfg.mamaSalary) / 22);
+          state.savings += dailySalary;
+          playSfx('coin');
+          setStoryText(`💼 Hari ${newDay}: Gaji harian Papa & Mama masuk +RM${dailySalary} (Simpanan: RM${state.savings.toLocaleString()}).`);
         } else {
-          setTicker(`🌞 Hari ${newDayNum} (${getWeekdayName()}): Cuti hujung minggu bersama keluarga di rumah!`);
+          setStoryText(`🌞 Hari ${newDay} (${getWeekdayName()}): Cuti hujung minggu bersama keluarga di Rumah Kita!`);
         }
 
-        // Tolak bil & perbelanjaan bulanan setiap genap 30 hari
-        const currentMonth = Math.floor((newDayNum - 1) / 30);
-        if (currentMonth > state.lastMonthlyBillMonth) {
-          state.lastMonthlyBillMonth = currentMonth;
+        const monthIdx = Math.floor((newDay - 1) / 30);
+        if (monthIdx > state.lastBillMonth) {
+          state.lastBillMonth = monthIdx;
           state.savings = Math.max(0, state.savings - cfg.monthlyBills);
-          showToast(`📅 Bulan ${currentMonth + 1}: Bil bulanan & perbelanjaan keluarga (-RM${cfg.monthlyBills.toLocaleString()}) telah ditolak.`);
+          showToast(`📅 Bulan ${monthIdx + 1}: Bil rumah & perbelanjaan bulanan (-RM${cfg.monthlyBills.toLocaleString()}) telah ditolak.`);
         }
       }
 
-      function applyOfflineCatchUp(savedObj) {
-        if (!savedObj || !savedObj.lastSavedAt) return;
-        const elapsedSec = Math.max(0, (Date.now() - savedObj.lastSavedAt) / 1000);
-        if (elapsedSec < 30) return;
+      function applyOfflineCatchUp(saved) {
+        if (!saved || !saved.lastSavedAt) return;
+        const sec = Math.max(0, (Date.now() - saved.lastSavedAt) / 1000);
+        if (sec < 30) return;
 
-        // Kadar offline: 1 jam masa sebenar = 1 hari dalam permainan (had maksimum 7 hari setiap kali log masuk)
-        const virtualDaysElapsed = Math.min(7, elapsedSec / 3600);
-        const addedMinutes = virtualDaysElapsed * 1440;
+        const daysToAdd = Math.min(7, sec / 3600);
         const oldDay = state.dayNumber;
-
-        state.virtualMinutes += addedMinutes;
+        state.virtualMinutes += daysToAdd * 1440;
         state.dayNumber = Math.floor(state.virtualMinutes / 1440) + 1;
 
-        const daysPassed = state.dayNumber - oldDay;
-        if (daysPassed >= 1) {
+        const diffDays = state.dayNumber - oldDay;
+        if (diffDays >= 1) {
           for (let d = oldDay + 1; d <= state.dayNumber; d++) {
-            processNewDayEconomy(d);
+            processNewDay(d);
           }
-          showToast(`⏳ Selamat kembali! ${daysPassed} hari telah berlalu semasa anda tiada. Simpanan terkini: RM${state.savings.toLocaleString()}.`);
+          showToast(`⏳ Selamat kembali! ${diffDays} hari telah berlalu semasa anda tiada. Simpanan: RM${state.savings.toLocaleString()}.`);
         }
       }
 
-      function upgradeHousePhase() {
-        const nextCfg = getNextPhaseConfig();
-        if (!nextCfg) return;
-        if (state.savings < nextCfg.upgradeCost) {
-          showToast(`Simpanan belum mencukupi. Perlukan RM${nextCfg.upgradeCost.toLocaleString()}.`);
-          return;
-        }
-        state.savings -= nextCfg.upgradeCost;
-        state.phase = nextCfg.phase;
-        buildHouseForPhase(state.phase);
-        syncUnlockedRoster();
+      function performUpgrade() {
+        const next = getNextPhaseCfg();
+        if (!next || state.savings < next.upgradeCost) return;
+        state.savings -= next.upgradeCost;
+        state.phase = next.phase;
 
+        buildWorldForPhase(state.phase);
+        syncActiveCharacters();
         characters.forEach(ch => {
           if (ch.active) {
-            const sp = getRoomCenterForPhase('tv');
-            ch.x = sp.x + (Math.random() - 0.5) * 30;
-            ch.y = sp.y + (Math.random() - 0.5) * 20;
+            const sp = getSpot('tv', ch.id);
+            ch.x = sp.x + (Math.random() - 0.5) * 20;
+            ch.y = sp.y + (Math.random() - 0.5) * 16;
             ch.atWork = false;
             ch.visible = true;
-            pickNextActivity(ch);
-            addMemory(ch, `Berpindah masuk ke ${nextCfg.title}!`);
+            chooseNextActivity(ch);
           }
         });
 
-        applyFitZoom();
-        saveGameState(true);
+        recordAlbumMoment(next.title, next.subtitle);
+        playSfx('upgrade');
+        applyFitCamera(true);
+        saveToCloud(true);
         renderDrawer();
-        showToast(`🎉 Tahniah! Rumah dinaik taraf ke ${nextCfg.title}!`);
-        setTicker(`🏡 ${nextCfg.title} siap dibina! Gaji bulanan kini RM${(nextCfg.papaSalaryMonthly + nextCfg.mamaSalaryMonthly).toLocaleString()}/bln.`);
+        showToast(`🎉 Tahniah! Rumah dinaik taraf ke ${next.title}!`);
+        setStoryText(`🏡 ${next.title} siap dibina! Gaji bulanan kini RM${(next.papaSalary + next.mamaSalary).toLocaleString()}/bln.`);
       }
 
       /* =========================================================================
-         8. PENYIMPANAN AUTOMATIK KE FIREBASE & LOCALSTORAGE
+         9. SIMPANAN AWAN FIREBASE + LOCALSTORAGE
          ========================================================================= */
-      function buildSavePayload() {
+      function buildPayload() {
         return {
           phase: state.phase,
           savings: state.savings,
-          totalEarned: state.totalEarned,
           dayNumber: state.dayNumber,
           virtualMinutes: state.virtualMinutes,
-          lastMonthlyBillMonth: state.lastMonthlyBillMonth,
+          lastBillMonth: state.lastBillMonth,
           autoFastForwardWork: state.autoFastForwardWork,
+          memories: state.memories,
           lastSavedAt: Date.now()
         };
       }
 
-      function applyLoadedState(data) {
-        if (!data || typeof data !== 'object') return false;
-        if (typeof data.phase === 'number') state.phase = Math.max(1, Math.min(4, data.phase));
-        if (typeof data.savings === 'number') state.savings = data.savings;
-        if (typeof data.totalEarned === 'number') state.totalEarned = data.totalEarned;
-        if (typeof data.dayNumber === 'number') state.dayNumber = Math.max(1, data.dayNumber);
-        if (typeof data.virtualMinutes === 'number') state.virtualMinutes = data.virtualMinutes;
-        if (typeof data.lastMonthlyBillMonth === 'number') state.lastMonthlyBillMonth = data.lastMonthlyBillMonth;
-        if (typeof data.autoFastForwardWork === 'boolean') state.autoFastForwardWork = data.autoFastForwardWork;
-        return true;
-      }
-
-      async function saveGameState(forceCloud = false) {
-        const payload = buildSavePayload();
-        try {
-          localStorage.setItem(LOCAL_STORAGE_KEY + '_' + familyCode, JSON.stringify(payload));
-        } catch (_) {}
+      async function saveToCloud(force = false) {
+        const payload = buildPayload();
+        try { localStorage.setItem(`${LOCAL_KEY}_${familyCode}`, JSON.stringify(payload)); } catch (_) {}
 
         const now = Date.now();
-        if (!forceCloud && now - lastCloudSyncTime < 12000) return;
-        lastCloudSyncTime = now;
+        if (!force && now - lastCloudPush < 12000) return;
+        lastCloudPush = now;
 
-        setSyncStatus('saving');
+        setSyncDot('saving');
         try {
           const res = await fetch(`${FIREBASE_DB_URL}/rumah_kita_saves/${encodeURIComponent(familyCode)}.json`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
           });
-          setSyncStatus(res.ok ? 'ok' : 'err');
+          setSyncDot(res.ok ? 'ok' : 'err');
         } catch (_) {
-          setSyncStatus('err');
+          setSyncDot('err');
         }
       }
 
-      async function loadInitialGameState() {
-        let localData = null;
+      async function loadFromCloud() {
+        let localObj = null;
         try {
-          const raw = localStorage.getItem(LOCAL_STORAGE_KEY + '_' + familyCode);
-          if (raw) localData = JSON.parse(raw);
+          const raw = localStorage.getItem(`${LOCAL_KEY}_${familyCode}`);
+          if (raw) localObj = JSON.parse(raw);
         } catch (_) {}
 
-        setSyncStatus('saving');
-        let cloudData = null;
+        setSyncDot('saving');
+        let cloudObj = null;
         try {
           const res = await fetch(`${FIREBASE_DB_URL}/rumah_kita_saves/${encodeURIComponent(familyCode)}.json`);
           if (res.ok) {
-            cloudData = await res.json();
-            setSyncStatus('ok');
+            cloudObj = await res.json();
+            setSyncDot('ok');
           } else {
-            setSyncStatus('err');
+            setSyncDot('err');
           }
         } catch (_) {
-          setSyncStatus('err');
+          setSyncDot('err');
         }
 
-        // Pilih rekod paling terkini antara Cloud (Firebase) dan LocalStorage
-        let chosen = null;
-        if (cloudData && localData) {
-          chosen = (cloudData.lastSavedAt || 0) >= (localData.lastSavedAt || 0) ? cloudData : localData;
-        } else {
-          chosen = cloudData || localData;
-        }
+        const chosen = (cloudObj && localObj)
+          ? ((cloudObj.lastSavedAt || 0) >= (localObj.lastSavedAt || 0) ? cloudObj : localObj)
+          : (cloudObj || localObj);
 
-        if (chosen && applyLoadedState(chosen)) {
+        if (chosen && typeof chosen === 'object') {
+          if (typeof chosen.phase === 'number') state.phase = Math.max(1, Math.min(4, chosen.phase));
+          if (typeof chosen.savings === 'number') state.savings = chosen.savings;
+          if (typeof chosen.dayNumber === 'number') state.dayNumber = Math.max(1, chosen.dayNumber);
+          if (typeof chosen.virtualMinutes === 'number') state.virtualMinutes = chosen.virtualMinutes;
+          if (typeof chosen.lastBillMonth === 'number') state.lastBillMonth = chosen.lastBillMonth;
+          if (typeof chosen.autoFastForwardWork === 'boolean') state.autoFastForwardWork = chosen.autoFastForwardWork;
+          if (Array.isArray(chosen.memories) && chosen.memories.length > 0) state.memories = chosen.memories;
           applyOfflineCatchUp(chosen);
         }
 
-        buildHouseForPhase(state.phase);
-        syncUnlockedRoster();
+        buildWorldForPhase(state.phase);
+        syncActiveCharacters();
         characters.forEach(ch => {
           if (ch.active) {
-            const sp = getRoomCenterForPhase('tv');
-            ch.x = sp.x + (Math.random() - 0.5) * 32;
-            ch.y = sp.y + (Math.random() - 0.5) * 24;
-            pickNextActivity(ch);
+            const sp = getSpot('tv', ch.id);
+            ch.x = sp.x + (Math.random() - 0.5) * 18;
+            ch.y = sp.y + (Math.random() - 0.5) * 14;
+            chooseNextActivity(ch);
           }
         });
-        applyFitZoom();
+        applyFitCamera(true);
         updateHud();
-        saveGameState(true);
+        saveToCloud(true);
       }
 
       /* =========================================================================
-         9. KAMERA, PAN & ZUM
+         10. KAMERA RESPONSIF, PINCH-TO-ZOOM 2 JARI & IKUT WATAK
          ========================================================================= */
       const canvas = document.getElementById('worldCanvas');
       const ctx = canvas.getContext('2d');
-      const camera = { x: WORLD_W * 0.5, y: WORLD_H * 0.52, zoom: 1, minZoom: 0.45, maxZoom: 2.8 };
+      const camera = { x: WORLD_W * 0.5, y: WORLD_H * 0.5, zoom: 1.6, minZoom: 0.7, maxZoom: 3.6, followMode: false };
 
-      function applyFitZoom() {
+      function applyFitCamera(resetCenter = true) {
         const vw = canvas.clientWidth || window.innerWidth;
         const vh = canvas.clientHeight || window.innerHeight;
-        const focusScale = state.phase === 1 ? 1.35 : state.phase === 2 ? 1.15 : 1.0;
-        const fit = Math.min((vw - 24) / WORLD_W, (vh - 130) / WORLD_H) * focusScale;
-        camera.zoom = Math.max(camera.minZoom, Math.min(2.1, fit));
-        camera.x = WORLD_W * 0.5;
-        camera.y = WORLD_H * 0.52;
+        const b = getPhaseCfg().camBounds;
+        const plotW = (b.c2 - b.c1 + 2) * TILE;
+        const plotH = (b.r2 - b.r1 + 2) * TILE;
+        const fit = Math.min((vw - 24) / plotW, (vh - 135) / plotH);
+        camera.zoom = Math.max(camera.minZoom, Math.min(2.8, fit));
+        if (resetCenter) {
+          camera.x = ((b.c1 + b.c2 + 1) * 0.5) * TILE;
+          camera.y = ((b.r1 + b.r2 + 1) * 0.5) * TILE;
+        }
       }
 
       function resizeCanvas() {
@@ -1442,6 +1450,7 @@
         canvas.width = Math.floor(w * dpr);
         canvas.height = Math.floor(h * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.imageSmoothingEnabled = false;
       }
 
       function screenToWorld(sx, sy) {
@@ -1462,54 +1471,189 @@
         };
       }
 
-      let dragState = { active: false, moved: false, sx: 0, sy: 0, cx: 0, cy: 0 };
+      const pointers = new Map();
+      let panStart = null;
+      let pinchStart = null;
+
       canvas.addEventListener('pointerdown', (e) => {
-        dragState = { active: true, moved: false, sx: e.clientX, sy: e.clientY, cx: camera.x, cy: camera.y };
-      });
-      window.addEventListener('pointermove', (e) => {
-        if (!dragState.active) return;
-        const dx = e.clientX - dragState.sx;
-        const dy = e.clientY - dragState.sy;
-        if (Math.hypot(dx, dy) > 6) dragState.moved = true;
-        if (dragState.moved) {
-          camera.x = Math.max(80, Math.min(WORLD_W - 80, dragState.cx - dx / camera.zoom));
-          camera.y = Math.max(80, Math.min(WORLD_H - 80, dragState.cy - dy / camera.zoom));
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+
+        if (pointers.size === 2) {
+          const pts = [...pointers.values()];
+          const midX = (pts[0].x + pts[1].x) * 0.5;
+          const midY = (pts[0].y + pts[1].y) * 0.5;
+          pinchStart = {
+            dist: Math.max(1, Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y)),
+            zoom: camera.zoom,
+            worldMid: screenToWorld(midX, midY)
+          };
+          panStart = null;
+        } else if (pointers.size === 1) {
+          panStart = { x: e.clientX, y: e.clientY, cx: camera.x, cy: camera.y, moved: false };
         }
       });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!pointers.has(e.pointerId)) return;
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (pinchStart && pointers.size >= 2) {
+          const pts = [...pointers.values()];
+          const dist = Math.max(1, Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y));
+          const midX = (pts[0].x + pts[1].x) * 0.5;
+          const midY = (pts[0].y + pts[1].y) * 0.5;
+          const vw = canvas.clientWidth || window.innerWidth;
+          const vh = canvas.clientHeight || window.innerHeight;
+          camera.zoom = Math.max(camera.minZoom, Math.min(camera.maxZoom, pinchStart.zoom * (dist / pinchStart.dist)));
+          camera.x = pinchStart.worldMid.x - (midX - vw * 0.5) / camera.zoom;
+          camera.y = pinchStart.worldMid.y - (midY - vh * 0.5) / camera.zoom;
+          camera.followMode = false;
+          document.getElementById('followBtn').classList.remove('active');
+          return;
+        }
+
+        if (panStart && pointers.size === 1) {
+          const dx = e.clientX - panStart.x;
+          const dy = e.clientY - panStart.y;
+          if (Math.hypot(dx, dy) > 6) {
+            panStart.moved = true;
+            camera.followMode = false;
+            document.getElementById('followBtn').classList.remove('active');
+          }
+          if (panStart.moved) {
+            camera.x = Math.max(50, Math.min(WORLD_W - 50, panStart.cx - dx / camera.zoom));
+            camera.y = Math.max(50, Math.min(WORLD_H - 50, panStart.cy - dy / camera.zoom));
+          }
+        }
+      });
+
       window.addEventListener('pointerup', (e) => {
-        if (!dragState.active) return;
-        const wasTap = !dragState.moved;
-        dragState.active = false;
+        const wasTap = panStart && !panStart.moved && pointers.size === 1;
+        pointers.delete(e.pointerId);
+        if (pointers.size < 2) pinchStart = null;
+        if (pointers.size === 0) panStart = null;
+
         if (wasTap) {
           const rect = canvas.getBoundingClientRect();
           const wp = screenToWorld(e.clientX - rect.left, e.clientY - rect.top);
-          let best = null;
-          let bestD = 26;
+          let hit = null;
+          let best = 24;
           for (const ch of characters) {
             if (!ch.active || !ch.visible) continue;
             const d = Math.hypot(wp.x - ch.x, wp.y - (ch.y - 8));
-            if (d < bestD) { bestD = d; best = ch; }
+            if (d < best) { best = d; hit = ch; }
           }
-          if (best) {
-            selectedCharId = best.id;
-            setTicker(`${best.name} (${best.age}): ${best.activity} — "${best.thought}"`);
+          if (hit) {
+            selectedCharId = hit.id;
+            playSfx('tap');
+            setStoryText(`${hit.name} (${hit.age}): ${hit.activity}`);
             activeTab = 'inspect';
             renderDrawer();
           }
         }
       });
+
       canvas.addEventListener('wheel', (e) => {
         e.preventDefault();
         camera.zoom = Math.max(camera.minZoom, Math.min(camera.maxZoom, camera.zoom * (e.deltaY < 0 ? 1.12 : 0.89)));
       }, { passive: false });
 
       /* =========================================================================
-         10. RENDERER PIXEL-ART TERPERINCI (SEPERTI MOCKUP 4 FASA)
+         11. RENDERER 16-BIT PIXEL-ART TERPERINCI (SEPERTI MOCKUP 4 FASA)
          ========================================================================= */
+      const rainDrops = Array.from({ length: 65 }, () => ({
+        x: Math.random() * WORLD_W,
+        y: Math.random() * WORLD_H,
+        speed: 190 + Math.random() * 80
+      }));
+
+      function drawPixelFurniture(c, r, w, h, bodyCol, topCol, detailFn) {
+        const x = Math.round(c * TILE), y = Math.round(r * TILE);
+        const pw = Math.round(w * TILE), ph = Math.round(h * TILE);
+        ctx.fillStyle = 'rgba(28, 17, 10, 0.25)';
+        ctx.fillRect(x + 2, y + 3, pw, ph);
+        ctx.fillStyle = '#2b1a10';
+        ctx.fillRect(x - 1, y - 1, pw + 2, ph + 2);
+        ctx.fillStyle = bodyCol;
+        ctx.fillRect(x, y, pw, ph);
+        if (topCol) {
+          ctx.fillStyle = topCol;
+          ctx.fillRect(x + 1, y + 1, pw - 2, Math.max(3, Math.floor(ph * 0.34)));
+        }
+        if (detailFn) detailFn(x, y, pw, ph);
+      }
+
+      function drawFringedRug(c, r, w, h, mainCol, borderCol) {
+        const x = c * TILE, y = r * TILE, pw = w * TILE, ph = h * TILE;
+        ctx.fillStyle = borderCol;
+        ctx.fillRect(x, y, pw, ph);
+        ctx.fillStyle = mainCol;
+        ctx.fillRect(x + 4, y + 4, pw - 8, ph - 8);
+        ctx.fillStyle = '#fffaf0';
+        for (let fy = y + 3; fy < y + ph - 2; fy += 4) {
+          ctx.fillRect(x - 2, fy, 2, 2);
+          ctx.fillRect(x + pw, fy, 2, 2);
+        }
+      }
+
+      function drawPixelBed(c, r, w, h, blanketCol, trimCol) {
+        drawPixelFurniture(c, r, w, h, blanketCol, '#fffaf0', (x, y, pw) => {
+          ctx.fillStyle = '#5c3a21';
+          ctx.fillRect(x - 1, y - 3, pw + 2, 5);
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(x + 3, y + 3, pw * 0.4 - 2, 7);
+          if (w >= 3) ctx.fillRect(x + pw * 0.52, y + 3, pw * 0.4 - 2, 7);
+          ctx.fillStyle = trimCol;
+          ctx.fillRect(x + 1, y + 12, pw - 2, 4);
+        });
+      }
+
+      function drawDiningTable(c, r, w, h) {
+        for (let i = 0; i < Math.floor(w); i++) {
+          drawPixelFurniture(c + i + 0.15, r - 0.55, 0.7, 0.55, '#92400e', '#b45309');
+          drawPixelFurniture(c + i + 0.15, r + h, 0.7, 0.55, '#92400e', '#b45309');
+        }
+        drawPixelFurniture(c, r, w, h, '#b45309', '#d97706', (x, y, pw, ph) => {
+          const { hourFloat } = getClock();
+          if ((hourFloat >= 6.8 && hourFloat <= 8.2) || (hourFloat >= 18.8 && hourFloat <= 20.3)) {
+            ctx.fillStyle = '#ffffff';
+            for (let i = 0; i < Math.floor(w); i++) {
+              ctx.fillRect(x + i * TILE + 5, y + ph * 0.5 - 3, 6, 6);
+            }
+          }
+        });
+      }
+
+      function drawKitchenCounter(c, r, w) {
+        drawPixelFurniture(c, r, w, 1.3, '#e2e8f0', '#94a3b8', (x, y) => {
+          ctx.fillStyle = '#1e293b';
+          ctx.fillRect(x + 6, y + 4, 16, 12);
+          ctx.fillStyle = '#ef4444';
+          ctx.fillRect(x + 9, y + 8, 4, 4);
+          ctx.fillRect(x + 15, y + 8, 4, 4);
+          ctx.fillStyle = '#38bdf8';
+          ctx.fillRect(x + 28, y + 5, 14, 10);
+        });
+      }
+
+      function drawWindowOnWall(c, r) {
+        const x = c * TILE, y = r * TILE;
+        ctx.fillStyle = '#4a2c18';
+        ctx.fillRect(x + 1, y + 2, TILE * 2 - 2, TILE - 4);
+        const { hourFloat } = getClock();
+        const isNight = hourFloat >= 19.5 || hourFloat < 6.0;
+        ctx.fillStyle = isNight ? '#fde047' : '#bae6fd';
+        ctx.fillRect(x + 3, y + 4, TILE * 2 - 6, TILE - 8);
+        ctx.fillStyle = '#7c4d2b';
+        ctx.fillRect(x + TILE - 1, y + 3, 2, TILE - 6);
+      }
+
       function drawWorld(nowSec) {
         const vw = canvas.clientWidth || window.innerWidth;
         const vh = canvas.clientHeight || window.innerHeight;
-        ctx.fillStyle = '#0b1324';
+        ctx.imageSmoothingEnabled = false;
+        ctx.fillStyle = '#5a9e4b';
         ctx.fillRect(0, 0, vw, vh);
 
         ctx.save();
@@ -1517,23 +1661,36 @@
         ctx.scale(camera.zoom, camera.zoom);
         ctx.translate(-camera.x, -camera.y);
 
-        // Rumput, laluan & jalan raya
+        // Rumput semula jadi (tanpa kotak papan catur!) + laluan batu
         for (let r = 0; r < ROWS; r++) {
           for (let c = 0; c < COLS; c++) {
             const cell = grid[idx(c, r)];
-            const px = c * TILE;
-            const py = r * TILE;
+            const px = c * TILE, py = r * TILE;
             if (cell === CELL_GRASS) {
-              ctx.fillStyle = ((c + r) & 1) === 0 ? '#4d9c52' : '#438e48';
+              ctx.fillStyle = '#6ab04c';
               ctx.fillRect(px, py, TILE, TILE);
+              const hash = (c * 17 + r * 31) % 19;
+              if (hash === 0 || hash === 5) {
+                ctx.fillStyle = '#4e8c36';
+                ctx.fillRect(px + 4, py + 6, 2, 4);
+                ctx.fillRect(px + 7, py + 5, 2, 5);
+              } else if (hash === 11) {
+                ctx.fillStyle = '#82c962';
+                ctx.fillRect(px + 9, py + 10, 3, 2);
+              }
             } else if (cell === CELL_PATH) {
-              ctx.fillStyle = '#e5cfa3';
+              ctx.fillStyle = '#e6cfa1';
               ctx.fillRect(px, py, TILE, TILE);
-              ctx.strokeStyle = 'rgba(139, 90, 43, 0.25)';
-              ctx.strokeRect(px + 0.5, py + 0.5, TILE - 1, TILE - 1);
+              ctx.strokeStyle = '#b08954';
+              ctx.lineWidth = 1;
+              ctx.strokeRect(px + 1, py + 1, TILE - 2, TILE - 2);
             } else if (cell === CELL_DRIVEWAY) {
-              ctx.fillStyle = ((c + r) & 1) === 0 ? '#64748b' : '#58677c';
+              ctx.fillStyle = '#7f8c8d';
               ctx.fillRect(px, py, TILE, TILE);
+              if ((c + r) % 3 === 0) {
+                ctx.fillStyle = '#6c7a7b';
+                ctx.fillRect(px + 3, py + 4, 4, 3);
+              }
             } else if (cell === CELL_POOL) {
               ctx.fillStyle = '#0284c7';
               ctx.fillRect(px, py, TILE, TILE);
@@ -1541,55 +1698,72 @@
           }
         }
 
-        // Lantai & dinding bilik mengikut fasa
+        // Lantai & Dinding 2.5D Rumah
         activeRooms.forEach(rm => {
           for (let r = rm.r1; r <= rm.r2; r++) {
             for (let c = rm.c1; c <= rm.c2; c++) {
               const cell = grid[idx(c, r)];
-              const px = c * TILE;
-              const py = r * TILE;
+              const px = c * TILE, py = r * TILE;
               if (cell === CELL_WOOD) {
-                ctx.fillStyle = r % 2 === 0 ? '#dfae74' : '#d5a165';
+                ctx.fillStyle = r % 2 === 0 ? '#dfa96e' : '#d49a5d';
                 ctx.fillRect(px, py, TILE, TILE);
-                ctx.fillStyle = 'rgba(101, 58, 22, 0.16)';
+                ctx.fillStyle = 'rgba(92, 54, 24, 0.2)';
                 ctx.fillRect(px, py + TILE - 2, TILE, 2);
+                if ((c + r) % 4 === 0) ctx.fillRect(px + TILE - 1, py, 1, TILE);
               } else if (cell === CELL_TILE) {
-                ctx.fillStyle = ((c + r) & 1) === 0 ? '#e2e8f0' : '#cbd5e1';
+                ctx.fillStyle = ((c + r) & 1) === 0 ? '#f1f5f9' : '#cbd5e1';
                 ctx.fillRect(px, py, TILE, TILE);
               } else if (cell === CELL_WALL) {
-                ctx.fillStyle = '#5c4033';
+                ctx.fillStyle = '#4a2c18';
                 ctx.fillRect(px, py, TILE, TILE);
-                ctx.fillStyle = '#8b5a2b';
-                ctx.fillRect(px + 1, py + 1, TILE - 2, 5);
+                ctx.fillStyle = '#b37a4c';
+                ctx.fillRect(px + 1, py + 1, TILE - 2, 6);
+                ctx.fillStyle = '#ead9bc';
+                ctx.fillRect(px + 1, py + 7, TILE - 2, TILE - 8);
               }
             }
           }
-          // Label nama bilik
           const lx = ((rm.c1 + rm.c2 + 1) * 0.5) * TILE;
-          const ly = (rm.r1 + 1.1) * TILE;
-          ctx.font = 'bold 9.5px sans-serif';
-          const tw = ctx.measureText(rm.name).width + 8;
-          ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
-          ctx.fillRect(lx - tw * 0.5, ly - 8, tw, 12);
+          const ly = (rm.r1 + 0.45) * TILE;
+          ctx.font = 'bold 9px sans-serif';
+          const tw = ctx.measureText(rm.name).width + 10;
+          ctx.fillStyle = '#4a2c18';
+          ctx.fillRect(lx - tw * 0.5, ly - 7, tw, 12);
           ctx.fillStyle = '#fef9c3';
           ctx.textAlign = 'center';
-          ctx.fillText(rm.name, lx, ly + 1);
+          ctx.fillText(rm.name, lx, ly + 2);
         });
 
-        drawPhaseDecorations(nowSec);
-        drawPerimeterFence();
+        drawPhaseInteriorAndYard(nowSec);
+        drawWoodenPicketFence();
 
-        // Lukis watak & haiwan mengikut kedalaman Y
-        const visChars = characters.filter(c => c.active && c.visible).sort((a, b) => a.y - b.y);
-        visChars.forEach(ch => drawCharacterSprite(ch, nowSec));
+        const visibleChars = characters.filter(c => c.active && c.visible).sort((a, b) => a.y - b.y);
+        visibleChars.forEach(ch => drawChibiCharacter(ch, nowSec));
 
-        // Pencahayaan siang / senja / malam
+        // Pokok 16-bit piksel di lapisan atas
+        treesList.forEach(t => {
+          ctx.drawImage(TREE_SPRITE, t.c * TILE - 12, t.r * TILE - 24);
+        });
+
+        if (state.weather === 'rain') {
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.22)';
+          ctx.fillRect(0, 0, WORLD_W, WORLD_H);
+          ctx.strokeStyle = 'rgba(186, 230, 253, 0.65)';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          rainDrops.forEach(d => {
+            ctx.moveTo(d.x, d.y);
+            ctx.lineTo(d.x - 3, d.y + 9);
+          });
+          ctx.stroke();
+        }
+
         const { hourFloat } = getClock();
         if (hourFloat >= 17.5 && hourFloat < 19.5) {
           ctx.fillStyle = 'rgba(249, 115, 22, 0.14)';
           ctx.fillRect(0, 0, WORLD_W, WORLD_H);
         } else if (hourFloat >= 19.5 || hourFloat < 6.0) {
-          ctx.fillStyle = 'rgba(10, 18, 36, 0.42)';
+          ctx.fillStyle = 'rgba(12, 20, 42, 0.38)';
           ctx.fillRect(0, 0, WORLD_W, WORLD_H);
         }
 
@@ -1597,145 +1771,148 @@
         drawSpeechBubbles(vw, vh);
       }
 
-      function drawOutlinedBox(c, r, w, h, fill, topHighlight = null) {
-        const x = c * TILE, y = r * TILE, pw = w * TILE, ph = h * TILE;
-        ctx.fillStyle = '#291d18';
-        ctx.fillRect(x - 1, y - 1, pw + 2, ph + 2);
-        ctx.fillStyle = fill;
-        ctx.fillRect(x, y, pw, ph);
-        if (topHighlight) {
-          ctx.fillStyle = topHighlight;
-          ctx.fillRect(x + 2, y + 2, pw - 4, Math.min(6, ph * 0.35));
-        }
-      }
+      function drawPhaseInteriorAndYard(nowSec) {
+        flowersList.forEach((f, i) => {
+          const x = (f.c + 0.5) * TILE, y = (f.r + 0.5) * TILE;
+          ctx.fillStyle = '#2d6a4f';
+          ctx.fillRect(x - 6, y - 5, 12, 10);
+          ctx.fillStyle = ['#f43f5e', '#facc15', '#ec4899', '#38bdf8'][i % 4];
+          ctx.fillRect(x - 4, y - 3, 3, 3);
+          ctx.fillRect(x + 2, y, 3, 3);
+        });
 
-      function drawRug(c, r, w, h, mainColor, borderColor) {
-        const x = c * TILE, y = r * TILE, pw = w * TILE, ph = h * TILE;
-        ctx.fillStyle = borderColor;
-        ctx.fillRect(x, y, pw, ph);
-        ctx.fillStyle = mainColor;
-        ctx.fillRect(x + 4, y + 4, pw - 8, ph - 8);
-      }
-
-      function drawPhaseDecorations(nowSec) {
         if (state.phase === 1) {
-          // Perabot Fasa 1: Katil kelamin, almari, dapur mini, meja makan kecil, tandas & basikal luar
-          drawRug(33, 25, 6, 4, '#6ea8a1', '#3b6e68');
-          drawOutlinedBox(30, 22, 5, 3, '#3b82f6', '#f8fafc'); // Katil
-          drawOutlinedBox(36, 21, 2.5, 1.5, '#92400e', '#b45309'); // Almari
-          drawOutlinedBox(41, 21, 5, 1.5, '#cbd5e1', '#94a3b8'); // Dapur mini
-          drawOutlinedBox(30, 29, 4, 2, '#b45309', '#d97706'); // Meja makan kecil
-          drawOutlinedBox(35, 25, 4, 1.2, '#475569', '#64748b'); // Sofa kecil
-          drawOutlinedBox(44, 30, 1.5, 1.5, '#f8fafc'); // Mangkuk tandas
-          // Basikal di halaman luar
-          ctx.strokeStyle = '#dc2626';
-          ctx.lineWidth = 2.5;
-          ctx.beginPath();
-          ctx.arc(24 * TILE, 42 * TILE, 6, 0, Math.PI * 2);
-          ctx.arc(26 * TILE, 42 * TILE, 6, 0, Math.PI * 2);
-          ctx.moveTo(24 * TILE, 42 * TILE);
-          ctx.lineTo(25 * TILE, 40 * TILE);
-          ctx.lineTo(26 * TILE, 42 * TILE);
-          ctx.stroke();
+          drawWindowOnWall(21, 14);
+          drawWindowOnWall(30, 14);
+          drawFringedRug(23, 18, 5, 3, '#76b5ad', '#3b6e68');
+          drawPixelBed(19.5, 15.5, 3.5, 2.5, '#e5a93b', '#fef08a');
+          drawPixelFurniture(24, 15.2, 2, 1.2, '#7c4d2b', '#b37a4c');
+          drawKitchenCounter(28.5, 15.2, 4.5);
+          drawDiningTable(20, 22, 3, 1.4);
+          drawPixelFurniture(24, 17.5, 3.2, 1.1, '#475569', '#64748b');
+          drawPixelFurniture(32, 22.5, 1.3, 1.3, '#ffffff', '#e2e8f0');
+
+          // Sprite Basikal 16-Bit di halaman kiri
+          ctx.drawImage(BIKE_SPRITE, 18 * TILE, 29 * TILE);
+
           // Ampaian baju di belakang rumah
-          ctx.strokeStyle = '#475569';
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.moveTo(32 * TILE, 14 * TILE);
-          ctx.lineTo(44 * TILE, 14 * TILE);
-          ctx.stroke();
-          ['#38bdf8', '#f472b6', '#fde047', '#34d399'].forEach((col, i) => {
+          ctx.fillStyle = '#4a2c18';
+          ctx.fillRect(21 * TILE, 11.5 * TILE, 10 * TILE, 2);
+          ['#38bdf8', '#f472b6', '#fde047', '#4ade80'].forEach((col, i) => {
+            ctx.fillStyle = '#2b1a10';
+            ctx.fillRect((22 + i * 2) * TILE - 1, 11.5 * TILE, 11, 13);
             ctx.fillStyle = col;
-            ctx.fillRect((33.5 + i * 2.5) * TILE, 14 * TILE, 12, 14);
+            ctx.fillRect((22 + i * 2) * TILE, 11.5 * TILE + 1, 9, 11);
           });
         } else if (state.phase === 2) {
-          // Fasa 2: Katil bayi Isaac, Ruang Tamu berkarpet, Dapur makan, Kereta keluarga
-          drawRug(25, 28, 8, 5, '#6ea8a1', '#3b6e68');
-          drawOutlinedBox(24, 17, 5, 3, '#2563eb', '#f8fafc');
-          drawOutlinedBox(32, 17, 3, 2, '#fef3c7', '#f59e0b'); // Katil bayi Isaac
-          drawOutlinedBox(42, 20, 6, 2, '#b45309', '#d97706');
-          drawOutlinedBox(40, 16, 11, 1.4, '#cbd5e1', '#94a3b8');
-          drawOutlinedBox(24, 32, 6, 1.5, '#334155', '#475569');
-          drawParkedCar(18.5 * TILE, 43 * TILE);
+          drawWindowOnWall(17, 11);
+          drawWindowOnWall(31, 11);
+          drawFringedRug(19, 21, 7, 4, '#76b5ad', '#3b6e68');
+          drawPixelBed(15.5, 12.5, 3.8, 2.5, '#2563eb', '#93c5fd');
+          drawPixelBed(22.0, 12.5, 2.5, 2, '#fef3c7', '#f59e0b');
+          drawKitchenCounter(28, 12.2, 8);
+          drawDiningTable(29, 16, 4.5, 1.5);
+          drawPixelFurniture(16, 23, 5.5, 1.3, '#334155', '#475569');
+          drawPixelFurniture(32, 21, 3, 1.6, '#bae6fd', '#ffffff');
+          drawParkedCar(31.5 * TILE, 30.5 * TILE);
         } else if (state.phase === 3) {
-          // Fasa 3: Bilik anak-anak, taman permainan & rumah Tamtam
-          drawRug(22, 26, 9, 6, '#6ea8a1', '#3b6e68');
-          drawOutlinedBox(20, 15, 5, 3, '#2563eb', '#f8fafc');
-          drawOutlinedBox(36, 15, 4, 2.5, '#22c55e', '#f8fafc');
-          drawOutlinedBox(42, 15, 4, 2.5, '#f97316', '#f8fafc');
-          drawOutlinedBox(51, 18, 6, 2, '#b45309', '#d97706');
-          drawOutlinedBox(21, 30, 7, 1.5, '#334155', '#475569');
-          drawParkedCar(17 * TILE, 43 * TILE);
-          drawMiniPlayground(nowSec);
-          drawOutlinedBox(34, 45, 2, 1.5, '#334155', '#0284c7'); // Rumah Tamtam
+          drawWindowOnWall(14, 8);
+          drawWindowOnWall(26, 8);
+          drawFringedRug(16, 19, 8, 5, '#76b5ad', '#3b6e68');
+          drawPixelBed(11.5, 9.5, 3.8, 2.5, '#2563eb', '#93c5fd');
+          drawPixelBed(23.5, 9.5, 3, 2.3, '#22c55e', '#86efac');
+          drawPixelBed(28.5, 9.5, 3, 2.3, '#f97316', '#fed7aa');
+          drawKitchenCounter(34.5, 9.2, 6.5);
+          drawDiningTable(35, 14, 4.5, 1.5);
+          drawPixelFurniture(12, 22, 6.5, 1.4, '#334155', '#475569');
+          drawPixelFurniture(32, 19, 3.5, 1.8, '#bae6fd', '#ffffff');
+          drawParkedCar(30 * TILE, 31.5 * TILE);
+          drawPlaygroundSet(11 * TILE, 31 * TILE, nowSec);
+          drawPixelFurniture(16, 33, 1.8, 1.4, '#334155', '#0284c7');
         } else {
-          // Fasa 4: Rumah Impian penuh + WFH + Kolam + BBQ + Haiwan
-          drawRug(29, 25, 8, 5, '#6ea8a1', '#3b6e68');
-          drawOutlinedBox(17, 13, 5, 3, '#2563eb', '#f8fafc');
-          drawOutlinedBox(33, 13, 4, 2.5, '#22c55e', '#f8fafc');
-          drawOutlinedBox(39, 13, 4, 2.5, '#f97316', '#f8fafc');
-          drawOutlinedBox(17, 29, 4, 1.5, '#78350f', '#0f172a'); // Meja WFH
-          drawOutlinedBox(29, 29, 7, 1.5, '#334155', '#475569');
-          drawOutlinedBox(46, 27, 6, 2, '#b45309', '#d97706');
-          drawParkedCar(16 * TILE, 42 * TILE);
-          drawMiniPlayground(nowSec);
-          // Gelombang air kolam
-          ctx.strokeStyle = 'rgba(224, 242, 254, 0.45)';
-          ctx.lineWidth = 1.5;
-          for (let i = 0; i < 3; i++) {
-            const wy = (41 + i * 2.5) * TILE + Math.sin(nowSec * 2 + i) * 2;
+          drawWindowOnWall(12, 6);
+          drawWindowOnWall(24, 6);
+          drawWindowOnWall(36, 6);
+          drawFringedRug(21, 18, 7, 5, '#76b5ad', '#3b6e68');
+          drawPixelBed(9.5, 7.5, 3.8, 2.5, '#2563eb', '#93c5fd');
+          drawPixelBed(21.5, 7.5, 3, 2.3, '#22c55e', '#86efac');
+          drawPixelBed(27.5, 7.5, 3, 2.3, '#f97316', '#fed7aa');
+          drawPixelFurniture(10, 18, 3.5, 1.3, '#7c4d2b', '#0f172a');
+          drawPixelFurniture(20, 21, 6, 1.4, '#334155', '#475569');
+          drawKitchenCounter(32.5, 16.5, 5.5);
+          drawDiningTable(32.5, 22.5, 4.5, 1.5);
+          drawPixelFurniture(40, 17.5, 3, 1.8, '#bae6fd', '#ffffff');
+          drawParkedCar(10 * TILE, 31.5 * TILE);
+          drawPlaygroundSet(28 * TILE, 31 * TILE, nowSec);
+          drawPixelFurniture(17, 33, 1.8, 1.4, '#334155', '#0284c7');
+          drawPixelFurniture(17, 36, 1.8, 1.4, '#78350f', '#dc2626');
+          drawPixelFurniture(32, 35, 1.8, 1.4, '#0f766e', '#eab308');
+
+          if (poolRect) {
+            ctx.strokeStyle = 'rgba(224, 242, 254, 0.55)';
+            ctx.lineWidth = 1.5;
+            for (let i = 0; i < 3; i++) {
+              const wy = (poolRect.r1 + 2 + i * 2) * TILE + Math.sin(nowSec * 2 + i) * 2;
+              ctx.beginPath();
+              ctx.moveTo((poolRect.c1 + 1) * TILE, wy);
+              ctx.lineTo((poolRect.c2) * TILE, wy);
+              ctx.stroke();
+            }
+            ctx.strokeStyle = '#f472b6';
+            ctx.lineWidth = 4;
             ctx.beginPath();
-            ctx.moveTo(51 * TILE, wy);
-            ctx.lineTo(61 * TILE, wy);
+            ctx.arc((poolRect.c2 - 2) * TILE, (poolRect.r1 + 2.5) * TILE, 7, 0, Math.PI * 2);
             ctx.stroke();
           }
-          // Sudut BBQ
-          drawOutlinedBox(44, 46, 2, 1.2, '#1e293b', '#ef4444');
+          drawPixelFurniture(30, 37, 1.8, 1.1, '#1e293b', '#ef4444');
         }
       }
 
-      function drawParkedCar(cx, cy) {
+      function drawParkedCar(x, y) {
         const papa = characters.find(c => c.id === 'papa');
-        if (papa && papa.atWork) return; // Kereta dibawa ke tempat kerja 8AM-6PM
-        ctx.fillStyle = 'rgba(0,0,0,0.3)';
-        ctx.fillRect(cx - 13, cy - 20, 28, 44);
-        ctx.fillStyle = '#2563eb';
-        ctx.beginPath();
-        ctx.roundRect(cx - 14, cy - 22, 28, 44, 6);
-        ctx.fill();
-        ctx.fillStyle = '#bae6fd';
-        ctx.fillRect(cx - 10, cy - 12, 20, 9);
-        ctx.fillRect(cx - 10, cy + 4, 20, 8);
+        if (papa && papa.atWork) return;
+        ctx.drawImage(CAR_SPRITE, x, y);
       }
 
-      function drawMiniPlayground(nowSec) {
-        // Gelongsor & buaian
-        drawOutlinedBox(40, 41, 1.2, 2, '#facc15');
+      function drawPlaygroundSet(px, py, nowSec) {
+        drawPixelFurniture(px / TILE, py / TILE, 1.2, 1.8, '#facc15', '#fef08a');
         ctx.fillStyle = '#ef4444';
-        ctx.fillRect(41.2 * TILE, 41.5 * TILE, 22, 8);
-        ctx.strokeStyle = '#e2e8f0';
+        ctx.fillRect(px + 18, py + 6, 20, 7);
+        ctx.strokeStyle = '#f8fafc';
         ctx.lineWidth = 2;
-        ctx.strokeRect(45 * TILE, 41 * TILE, 18, 16);
-        const sw = Math.sin(nowSec * 3) * 5;
+        ctx.strokeRect(px + 44, py, 18, 16);
+        const sw = Math.sin(nowSec * 3) * 4;
         ctx.fillStyle = '#38bdf8';
-        ctx.fillRect(45 * TILE + 4 + sw, 41 * TILE + 11, 10, 4);
+        ctx.fillRect(px + 48 + sw, py + 11, 10, 3);
       }
 
-      function drawPerimeterFence() {
-        ctx.fillStyle = '#78350f';
-        ctx.fillRect(8 * TILE, 6 * TILE, 60 * TILE, 5);
-        ctx.fillRect(8 * TILE, 6 * TILE, 5, 44 * TILE);
-        ctx.fillRect(67 * TILE, 6 * TILE, 5, 44 * TILE);
-        ctx.fillRect(8 * TILE, 50 * TILE, 26 * TILE, 5);
-        ctx.fillRect(42 * TILE, 50 * TILE, 25 * TILE + 5, 5);
+      function drawWoodenPicketFence() {
+        const { c1, r1, c2, r2 } = plotRect;
+        ctx.fillStyle = '#5c3a21';
+        ctx.fillRect(c1 * TILE, r1 * TILE, (c2 - c1 + 1) * TILE, 4);
+        ctx.fillRect(c1 * TILE, r1 * TILE, 4, (r2 - r1 + 1) * TILE);
+        ctx.fillRect(c2 * TILE + TILE - 4, r1 * TILE, 4, (r2 - r1 + 1) * TILE);
+
+        const gateStart = 23 * TILE;
+        const gateEnd = 28 * TILE;
+        ctx.fillRect(c1 * TILE, r2 * TILE + TILE - 4, gateStart - c1 * TILE, 4);
+        ctx.fillRect(gateEnd, r2 * TILE + TILE - 4, (c2 + 1) * TILE - gateEnd, 4);
+
+        ctx.fillStyle = '#b37a4c';
+        for (let c = c1; c <= c2; c++) {
+          ctx.fillRect(c * TILE + 2, r1 * TILE - 3, 4, 8);
+          if (c < 23 || c >= 28) {
+            ctx.fillRect(c * TILE + 2, r2 * TILE + TILE - 7, 4, 8);
+          }
+        }
       }
 
-      function drawCharacterSprite(ch, nowSec) {
+      function drawChibiCharacter(ch, nowSec) {
         const s = ch.scale || 1;
         const walking = ch.targetX !== null && Math.hypot(ch.targetX - ch.x, ch.targetY - ch.y) > 2;
-        const bob = ch.actionMode === 'sleep' ? 0 : (walking ? Math.abs(Math.sin(ch.animPhase * 4)) * 2 : Math.sin(nowSec * 2 + ch.animPhase) * 0.8);
-        const x = ch.x;
-        const y = ch.y - bob;
+        const bob = ch.actionMode === 'sleep' ? 0 : (walking ? Math.abs(Math.sin(ch.animPhase * 4)) * 2 : Math.sin(nowSec * 2 + ch.animPhase) * 0.7);
+        const x = Math.round(ch.x);
+        const y = Math.round(ch.y - bob);
 
         if (ch.id === selectedCharId) {
           ctx.strokeStyle = '#fde047';
@@ -1745,72 +1922,76 @@
           ctx.stroke();
         }
 
-        ctx.fillStyle = 'rgba(0,0,0,0.3)';
+        ctx.fillStyle = 'rgba(28, 17, 10, 0.32)';
         ctx.beginPath();
         ctx.ellipse(ch.x, ch.y + 3, 10 * s, 4.5 * s, 0, 0, Math.PI * 2);
         ctx.fill();
 
         if (ch.isPet) {
+          ctx.fillStyle = '#2b1a10';
+          ctx.fillRect(x - 9 * s, y - 10 * s, 18 * s, 10 * s);
           ctx.fillStyle = ch.shirtColor;
+          ctx.fillRect(x - 8 * s, y - 9 * s, 16 * s, 8 * s);
+          ctx.fillRect(x + (ch.facing * 4 - 4) * s, y - 14 * s, 8 * s, 7 * s);
+        } else if (ch.actionMode === 'swim') {
+          ctx.strokeStyle = '#e0f2fe';
+          ctx.lineWidth = 1.5;
           ctx.beginPath();
-          ctx.ellipse(x, y - 5 * s, 8 * s, 5 * s, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.beginPath();
-          ctx.arc(x + ch.facing * 5 * s, y - 10 * s, 4.5 * s, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.ellipse(x, y - 4 * s, 11 * s + Math.sin(nowSec * 5) * 2, 4 * s, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          drawChibiHead(ch, x, y - 10 * s, s);
         } else {
-          // Kaki
           ctx.fillStyle = ch.pantsColor;
           ctx.fillRect(x - 5 * s, y - 5 * s, 4 * s, 7 * s);
           ctx.fillRect(x + 1 * s, y - 5 * s, 4 * s, 7 * s);
-          // Baju berbingkai gelap (gaya pixel reference)
-          ctx.fillStyle = '#1e1b18';
+          ctx.fillStyle = '#2b1a10';
           ctx.fillRect(x - 8 * s, y - 16 * s, 16 * s, 12 * s);
           ctx.fillStyle = ch.shirtColor;
           ctx.fillRect(x - 7 * s, y - 15 * s, 14 * s, 10 * s);
-          // Kepala / Tudung
-          if (ch.hijabi) {
-            ctx.fillStyle = ch.hairColor;
-            ctx.beginPath();
-            ctx.arc(x, y - 20 * s, 8.2 * s, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.fillStyle = ch.skinColor;
-            ctx.beginPath();
-            ctx.arc(x, y - 20 * s, 5.4 * s, 0, Math.PI * 2);
-            ctx.fill();
-          } else {
-            ctx.fillStyle = ch.skinColor;
-            ctx.beginPath();
-            ctx.arc(x, y - 20 * s, 6.8 * s, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.fillStyle = ch.hairColor;
-            ctx.beginPath();
-            ctx.arc(x, y - 22 * s, 7 * s, Math.PI, Math.PI * 2);
-            ctx.fill();
-          }
-          // Mata
-          ctx.fillStyle = '#0f172a';
-          ctx.fillRect(x + (ch.facing * 2 - 2.5) * s, y - 20.5 * s, 1.8 * s, 2 * s);
-          ctx.fillRect(x + (ch.facing * 2 + 1.2) * s, y - 20.5 * s, 1.8 * s, 2 * s);
+          drawChibiHead(ch, x, y - 20 * s, s);
         }
 
         if (ch.actionMode === 'sleep') {
-          ctx.fillStyle = '#e0f2fe';
+          ctx.fillStyle = '#fef9c3';
           ctx.font = 'bold 10px sans-serif';
           ctx.textAlign = 'center';
-          ctx.fillText('💤 zzz', x + 8 * s, y - 29 * s);
+          ctx.fillText('💤 zzz', x + 8 * s, y - 28 * s);
         }
 
-        // Tag nama
         ctx.font = 'bold 9.5px sans-serif';
         const lw = ctx.measureText(ch.name).width + 8;
-        ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
-        ctx.beginPath();
-        ctx.roundRect(ch.x - lw * 0.5, ch.y + 6, lw, 13, 5);
-        ctx.fill();
-        ctx.fillStyle = '#f8fafc';
+        ctx.fillStyle = 'rgba(74, 44, 24, 0.92)';
+        ctx.fillRect(ch.x - lw * 0.5, ch.y + 6, lw, 13);
+        ctx.fillStyle = '#fffaf0';
         ctx.textAlign = 'center';
         ctx.fillText(ch.name, ch.x, ch.y + 15.5);
+      }
+
+      function drawChibiHead(ch, hx, hy, s) {
+        if (ch.hijabi) {
+          ctx.fillStyle = '#2b1a10';
+          ctx.fillRect(hx - 9 * s, hy - 9 * s, 18 * s, 17 * s);
+          ctx.fillStyle = ch.hairColor;
+          ctx.fillRect(hx - 8 * s, hy - 8 * s, 16 * s, 15 * s);
+          ctx.fillStyle = ch.skinColor;
+          ctx.fillRect(hx - 5 * s, hy - 5 * s, 10 * s, 10 * s);
+        } else {
+          ctx.fillStyle = '#2b1a10';
+          ctx.fillRect(hx - 8 * s, hy - 8 * s, 16 * s, 15 * s);
+          ctx.fillStyle = ch.skinColor;
+          ctx.fillRect(hx - 7 * s, hy - 7 * s, 14 * s, 13 * s);
+          ctx.fillStyle = ch.hairColor;
+          ctx.fillRect(hx - 7 * s, hy - 8 * s, 14 * s, 5 * s);
+        }
+        ctx.fillStyle = '#1c1917';
+        ctx.fillRect(hx + (ch.facing * 2 - 2.5) * s, hy - 1 * s, 2 * s, 2.5 * s);
+        ctx.fillRect(hx + (ch.facing * 2 + 1.2) * s, hy - 1 * s, 2 * s, 2.5 * s);
+        if (ch.glasses) {
+          ctx.strokeStyle = '#1e293b';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(hx + (ch.facing * 2 - 3.5) * s, hy - 2 * s, 4 * s, 4 * s);
+          ctx.strokeRect(hx + (ch.facing * 2 + 0.5) * s, hy - 2 * s, 4 * s, 4 * s);
+        }
       }
 
       function drawSpeechBubbles(vw, vh) {
@@ -1818,19 +1999,17 @@
           const ch = characters.find(c => c.id === b.id);
           if (!ch || !ch.active || !ch.visible) return;
           const { sx, sy } = worldToScreen(ch.x, ch.y - 34 * ch.scale);
-          ctx.font = '600 10.5px sans-serif';
+          ctx.font = 'bold 10.5px sans-serif';
           const tw = ctx.measureText(b.text).width;
-          const bw = Math.min(230, Math.max(40, tw + 14));
+          const bw = Math.min(230, Math.max(44, tw + 14));
           const bx = Math.max(8, Math.min(vw - bw - 8, sx - bw * 0.5));
-          const by = Math.max(50, sy - 22);
-          ctx.fillStyle = 'rgba(15, 23, 42, 0.94)';
-          ctx.strokeStyle = '#38bdf8';
-          ctx.lineWidth = 1.2;
-          ctx.beginPath();
-          ctx.roundRect(bx, by, bw, 22, 8);
-          ctx.fill();
-          ctx.stroke();
-          ctx.fillStyle = '#f8fafc';
+          const by = Math.max(54, sy - 22);
+          ctx.fillStyle = '#fffaf0';
+          ctx.strokeStyle = '#4a2c18';
+          ctx.lineWidth = 2;
+          ctx.fillRect(bx, by, bw, 22);
+          ctx.strokeRect(bx, by, bw, 22);
+          ctx.fillStyle = '#2b1a10';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           ctx.fillText(b.text, bx + bw * 0.5, by + 11.5, bw - 8);
@@ -1838,421 +2017,154 @@
       }
 
       /* =========================================================================
-         11. HUD, LACI MENU (RUMAH, KELUARGA, WATAK, SIMPANAN AWAN) & GELUNG UTAMA
+         12. MUZIK LATAR & KESAN BUNYI REALISTIK (WEB AUDIO API)
          ========================================================================= */
-      const drawer = document.getElementById('controlDrawer');
-      const drawerBackdrop = document.getElementById('drawerBackdrop');
-      const drawerBody = document.getElementById('drawerBody');
-      let activeTab = 'house';
+      let audioCtx = null;
+      let audioMode = 0;
+      let bgmTimer = null;
 
-      function openDrawer() {
-        drawer.classList.add('open');
-        drawerBackdrop.classList.add('open');
-        renderDrawer();
-      }
-      function closeDrawer() {
-        drawer.classList.remove('open');
-        drawerBackdrop.classList.remove('open');
+      function ensureAudio() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
       }
 
-      document.getElementById('openDrawerBtn').addEventListener('click', openDrawer);
-      document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
-      drawerBackdrop.addEventListener('click', closeDrawer);
-      document.getElementById('upgradeQuickBtn').addEventListener('click', () => {
-        activeTab = 'house';
-        openDrawer();
-      });
+      function playSfx(type) {
+        if (audioMode === 0) return;
+        ensureAudio();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
 
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          activeTab = btn.dataset.tab;
-          renderDrawer();
-        });
-      });
-
-      function setTicker(txt) {
-        const el = document.getElementById('tickerText');
-        if (el) el.textContent = txt;
-      }
-
-      function updateHud() {
-        const cfg = getCurrentPhaseConfig();
-        const nextCfg = getNextPhaseConfig();
-        const { h24, min } = getClock();
-
-        document.getElementById('phasePill').textContent = cfg.shortTitle;
-        document.getElementById('moneyPill').textContent = `RM ${state.savings.toLocaleString()}`;
-        document.getElementById('dayPill').textContent = `Bln ${getMonthNumber()} · Hari ${state.dayNumber} (${getWeekdayName()})`;
-        document.getElementById('clockPill').textContent = formatClock12(h24, min);
-        document.getElementById('incomeSummaryLabel').textContent = `Gaji: RM${(cfg.papaSalaryMonthly + cfg.mamaSalaryMonthly).toLocaleString()}/bln`;
-
-        const workActive = isWorkHours();
-        const anyoneHomeAwake = characters.some(c => c.active && !c.atWork && !c.isPet && c.id !== 'papa' && c.id !== 'mama');
-        const ffActive = workActive && state.autoFastForwardWork && !anyoneHomeAwake;
-        document.getElementById('ffPill').classList.toggle('active', ffActive);
-
-        const upBtn = document.getElementById('upgradeQuickBtn');
-        if (nextCfg && state.savings >= nextCfg.upgradeCost) {
-          upBtn.classList.add('upgrade-ready');
-          upBtn.textContent = `✨ Naik Taraf (RM${nextCfg.upgradeCost.toLocaleString()})`;
-        } else {
-          upBtn.classList.remove('upgrade-ready');
-          upBtn.textContent = '🏡 Rumah';
+        if (type === 'coin' || type === 'upgrade') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          if (type === 'upgrade') osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.36);
+        } else if (type === 'tap' || type === 'chat') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(type === 'tap' ? 440 : 370, now);
+          gain.gain.setValueAtTime(0.025, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.12);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.13);
         }
       }
 
-      function renderDrawer() {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === activeTab));
-        const cfg = getCurrentPhaseConfig();
-        const nextCfg = getNextPhaseConfig();
-
-        if (activeTab === 'house') {
-          drawerBody.innerHTML = `
-            <div class="card">
-              <h4>Kewangan Bulanan Keluarga</h4>
-              <div class="stat-row"><span>Simpanan Tunai Semasa</span><strong style="color:#6ee7b7;">RM ${state.savings.toLocaleString()}</strong></div>
-              <div class="stat-row"><span>Gaji Bulanan Papa</span><strong>RM ${cfg.papaSalaryMonthly.toLocaleString()} / bln</strong></div>
-              <div class="stat-row"><span>Gaji Bulanan Mama</span><strong>RM ${cfg.mamaSalaryMonthly.toLocaleString()} / bln</strong></div>
-              <div class="stat-row"><span>Anggaran Bil &amp; Sara Hidup</span><strong style="color:#fbbf24;">-RM ${cfg.monthlyBills.toLocaleString()} / bln</strong></div>
-              <div class="stat-row"><span>Jadual Kerja (Isnin–Jumaat)</span><strong>8:00 AM – 6:00 PM</strong></div>
-              <div style="margin-top:8px;">
-                <button class="pill-btn ${state.autoFastForwardWork ? 'active' : ''}" id="toggleFFBtn" style="width:100%;">
-                  ${state.autoFastForwardWork ? '⏩ Laju Automatik Semasa Kerja (8AM–6PM): AKTIF' : '⏩ Laju Automatik Semasa Kerja: DIMATIKAN'}
-                </button>
-              </div>
-            </div>
-
-            <div class="card">
-              <h4>Pelan Naik Taraf Rumah &amp; Keluarga</h4>
-              ${PHASES.map(p => {
-                const isCur = p.phase === state.phase;
-                const isUnlocked = p.phase <= state.phase;
-                const isNext = p.phase === state.phase + 1;
-                const canAfford = state.savings >= p.upgradeCost;
-                return `
-                  <div class="phase-card ${isCur ? 'current' : isUnlocked ? 'unlocked' : ''}">
-                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-                      <strong style="font-size:12px;color:#fde047;">${p.title}</strong>
-                      <span style="font-size:10.5px;font-weight:700;color:${isUnlocked ? '#6ee7b7' : '#cbd5e1'};">
-                        ${isCur ? 'SEMASA' : isUnlocked ? 'SELESAI' : `RM ${p.upgradeCost.toLocaleString()}`}
-                      </span>
-                    </div>
-                    <div style="font-size:11px;color:#cbd5e1;margin-bottom:6px;">${p.subtitle}</div>
-                    <ul class="mem-list">
-                      ${p.features.map(f => `<li>${f}</li>`).join('')}
-                    </ul>
-                    ${isNext ? `
-                      <button class="pill-btn gold" id="doUpgradeBtn" style="width:100%;margin-top:8px;" ${canAfford ? '' : 'disabled'}>
-                        ${canAfford ? `🔨 Bina &amp; Naik Taraf Sekarang (RM ${p.upgradeCost.toLocaleString()})` : `Kumpul Lagi RM ${(p.upgradeCost - state.savings).toLocaleString()} Untuk Naik Taraf`}
-                      </button>
-                    ` : ''}
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          `;
-
-          document.getElementById('toggleFFBtn').addEventListener('click', () => {
-            state.autoFastForwardWork = !state.autoFastForwardWork;
-            saveGameState(true);
-            renderDrawer();
-          });
-          const upBtn = document.getElementById('doUpgradeBtn');
-          if (upBtn) upBtn.addEventListener('click', upgradeHousePhase);
-        } else if (activeTab === 'family') {
-          const activeList = characters.filter(c => c.active);
-          drawerBody.innerHTML = `
-            <div class="card">
-              <h4>Ahli Keluarga &amp; Haiwan Aktif (${activeList.length})</h4>
-              ${activeList.map(c => `
-                <div class="stat-row" style="cursor:pointer;" data-sel="${c.id}">
-                  <div>
-                    <strong>${c.name}</strong> <span style="font-size:10.5px;color:#94a3b8;">(${c.role})</span>
-                    <div style="font-size:10.5px;color:#cbd5e1;">${c.atWork ? '💼 Bekerja di pejabat (8AM–6PM)' : c.activity}</div>
-                  </div>
-                  <span style="font-size:11px;color:#38bdf8;">Lihat ›</span>
-                </div>
-              `).join('')}
-            </div>
-            <div class="card">
-              <h4>Kawalan Masa Pantas</h4>
-              <div class="preset-grid">
-                <button class="pill-btn" id="skipDayBtn">⏭️ Hari Seterusnya (7 AM)</button>
-                <button class="pill-btn" id="gatherBtn">🍽️ Kumpul Makan Bersama</button>
-              </div>
-            </div>
-          `;
-          drawerBody.querySelectorAll('[data-sel]').forEach(el => {
-            el.addEventListener('click', () => {
-              selectedCharId = el.dataset.sel;
-              activeTab = 'inspect';
-              renderDrawer();
-            });
-          });
-          document.getElementById('skipDayBtn').addEventListener('click', () => {
-            const nextDayIdx = Math.floor(state.virtualMinutes / 1440) + 1;
-            state.virtualMinutes = nextDayIdx * 1440 + 7 * 60;
-            state.dayNumber = nextDayIdx + 1;
-            processNewDayEconomy(state.dayNumber);
-            syncUnlockedRoster();
-            saveGameState(true);
-            renderDrawer();
-          });
-          document.getElementById('gatherBtn').addEventListener('click', () => {
-            characters.forEach(c => {
-              if (c.active && !c.atWork) {
-                const sp = getRoomCenterForPhase('eat');
-                c.targetX = sp.x + (Math.random() - 0.5) * 20;
-                c.targetY = sp.y + (Math.random() - 0.5) * 16;
-                c.activity = 'Berkumpul makan bersama keluarga';
-                c.actionMode = 'eat';
-                spawnBubble(c, 'Jom makan sama-sama!');
-              }
-            });
-            closeDrawer();
-          });
-        } else if (activeTab === 'inspect') {
-          const ch = characters.find(c => c.id === selectedCharId) || characters[0];
-          drawerBody.innerHTML = `
-            <div class="card">
-              <h4>Pilih Ahli Keluarga / Haiwan</h4>
-              <div class="char-selector-strip">
-                ${characters.filter(c => c.active).map(c => `
-                  <button class="chip-select ${c.id === ch.id ? 'active' : ''}" data-pick="${c.id}">${c.name}</button>
-                `).join('')}
-              </div>
-            </div>
-            <div class="card">
-              <h4>${ch.name} • ${ch.role}</h4>
-              <div class="trait-badges">
-                ${(ch.traits || []).map(t => `<span class="trait-tag">${t}</span>`).join('')}
-              </div>
-              <div class="stat-row"><span>Status</span><strong>${ch.atWork ? '💼 Di Tempat Kerja (8AM–6PM)' : ch.activity}</strong></div>
-              <div class="thought-box">"${ch.thought || generateThought(ch)}"</div>
-              <div class="bar-grid" style="margin-top:8px;">
-                <div class="bar-item">
-                  <div class="bar-label"><span>Tenaga</span><span>${Math.round(ch.needs.tenaga)}%</span></div>
-                  <div class="bar-track"><div class="bar-fill" style="width:${Math.round(ch.needs.tenaga)}%;background:#34d399;"></div></div>
-                </div>
-                <div class="bar-item">
-                  <div class="bar-label"><span>Lapar</span><span>${Math.round(ch.needs.lapar)}%</span></div>
-                  <div class="bar-track"><div class="bar-fill" style="width:${Math.round(ch.needs.lapar)}%;background:#fbbf24;"></div></div>
-                </div>
-                <div class="bar-item">
-                  <div class="bar-label"><span>Hiburan</span><span>${Math.round(ch.needs.hiburan)}%</span></div>
-                  <div class="bar-track"><div class="bar-fill" style="width:${Math.round(ch.needs.hiburan)}%;background:#38bdf8;"></div></div>
-                </div>
-                <div class="bar-item">
-                  <div class="bar-label"><span>Sosial</span><span>${Math.round(ch.needs.sosial)}%</span></div>
-                  <div class="bar-track"><div class="bar-fill" style="width:${Math.round(ch.needs.sosial)}%;background:#c084fc;"></div></div>
-                </div>
-              </div>
-            </div>
-            <div class="card">
-              <h4>Memori Terkini</h4>
-              <ul class="mem-list">
-                ${(ch.memory || []).map(m => `<li>${m}</li>`).join('') || '<li>Baru memulakan hari.</li>'}
-              </ul>
-            </div>
-          `;
-          drawerBody.querySelectorAll('[data-pick]').forEach(btn => {
-            btn.addEventListener('click', () => {
-              selectedCharId = btn.dataset.pick;
-              renderDrawer();
-            });
-          });
+      function cycleAudioMode() {
+        audioMode = (audioMode + 1) % 3;
+        const btn = document.getElementById('audioBtn');
+        if (audioMode === 0) {
+          btn.textContent = '🔇';
+          if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
+        } else if (audioMode === 1) {
+          btn.textContent = '🎵';
+          ensureAudio();
+          playSfx('tap');
+          if (!bgmTimer) {
+            const notes = [261.63, 329.63, 392.0, 493.88, 392.0, 329.63];
+            let step = 0;
+            bgmTimer = setInterval(() => {
+              if (audioMode !== 1 || !audioCtx) return;
+              const n = notes[step++ % notes.length];
+              const osc = audioCtx.createOscillator();
+              const g = audioCtx.createGain();
+              osc.type = 'sine';
+              osc.frequency.value = n;
+              g.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+              g.gain.exponentialRampToValueAtTime(0.014, audioCtx.currentTime + 0.25);
+              g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.3);
+              osc.connect(g);
+              g.connect(audioCtx.destination);
+              osc.start();
+              osc.stop(audioCtx.currentTime + 1.35);
+            }, 1800);
+          }
         } else {
-          // Tab Simpanan Awan & Merentas Peranti
-          drawerBody.innerHTML = `
-            <div class="card">
-              <h4>☁️ Penyegerakan Awan (Firebase Realtime)</h4>
-              <div class="stat-row">
-                <span>Status Sambungan</span>
-                <strong style="color:${cloudStatus === 'ok' ? '#6ee7b7' : '#fbbf24'};">
-                  ${cloudStatus === 'ok' ? '● Disegerakkan ke Awan' : cloudStatus === 'saving' ? '● Menyimpan...' : '● Mod Luar Talian (Local)'}
-                </strong>
-              </div>
-              <p style="font-size:11px;color:#cbd5e1;margin:8px 0;">
-                Gunakan <strong>Kod Keluarga</strong> yang sama pada telefon, tablet atau komputer lain supaya kemajuan rumah &amp; kewangan anda sentiasa bersambung secara automatik tanpa reset.
-              </p>
-              <label style="font-size:11px;font-weight:700;color:#93c5fd;display:block;margin-bottom:4px;">Kod Keluarga Anda:</label>
-              <input class="input-box" id="familyCodeInput" type="text" value="${familyCode}" placeholder="contoh: keluarga-kita" />
-              <div class="preset-grid" style="margin-top:8px;">
-                <button class="pill-btn active" id="switchFamilyBtn">🔄 Muat / Tukar Kod</button>
-                <button class="pill-btn" id="forceSaveBtn">💾 Simpan Sekarang</button>
-              </div>
-            </div>
-            <div class="card">
-              <h4>Tetapan Semula</h4>
-              <button class="pill-btn" id="resetSaveBtn" style="width:100%;color:#fca5a5;border-color:rgba(248,113,113,0.45);">
-                ⚠️ Mula Baharu Dari Fasa 1 (Reset)
-              </button>
-            </div>
-          `;
-          document.getElementById('switchFamilyBtn').addEventListener('click', () => {
-            const val = document.getElementById('familyCodeInput').value.trim().toLowerCase().replace(/[^a-z0-9-_]/g, '');
-            if (!val) return;
-            familyCode = val;
-            localStorage.setItem(FAMILY_CODE_KEY, familyCode);
-            loadInitialGameState();
-            showToast(`Disambungkan ke Kod Keluarga: ${familyCode}`);
-          });
-          document.getElementById('forceSaveBtn').addEventListener('click', () => {
-            saveGameState(true);
-            showToast('💾 Kemajuan berjaya disimpan ke awan!');
-          });
-          document.getElementById('resetSaveBtn').addEventListener('click', () => {
-            if (!confirm('Adakah anda pasti mahu memulakan semula dari Fasa 1 (1 Bilik)?')) return;
-            state.phase = 1;
-            state.savings = 1500;
-            state.totalEarned = 1500;
-            state.dayNumber = 1;
-            state.virtualMinutes = 7 * 60;
-            state.lastMonthlyBillMonth = 0;
-            buildHouseForPhase(1);
-            syncUnlockedRoster();
-            applyFitZoom();
-            saveGameState(true);
-            renderDrawer();
-            showToast('Permainan dimulakan semula di Fasa 1.');
-          });
+          btn.textContent = '🔊';
+          if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
+          playSfx('tap');
         }
       }
 
       /* =========================================================================
-         12. AUDIO & GELUNG SIMULASI UTAMA
+         13. HUD, MENU KAWALAN & GELUNG UTAMA SIMULASI
          ========================================================================= */
-      let audioCtx = null;
-      let soundOn = false;
-      let soundInterval = null;
-      document.getElementById('soundBtn').addEventListener('click', () => {
-        soundOn = !soundOn;
-        document.getElementById('soundBtn').textContent = soundOn ? '🔊 Bunyi' : '🔇 Bunyi';
-        if (soundOn) {
-          const Ctx = window.AudioContext || window.webkitAudioContext;
-          if (!audioCtx) audioCtx = new Ctx();
-          if (audioCtx.state === 'suspended') audioCtx.resume();
-          soundInterval = setInterval(() => {
-            if (!soundOn || !audioCtx) return;
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = 'sine';
-            osc.frequency.value = [261.63, 293.66, 329.63, 392.0][Math.floor(Math.random() * 4)];
-            gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.012, audioCtx.currentTime + 0.2);
-            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.2);
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start();
-            osc.stop(audioCtx.currentTime + 1.25);
-          }, 3400);
-        } else if (soundInterval) {
-          clearInterval(soundInterval);
-        }
+      const drawer = document.getElementById('controlDrawer');
+      const backdrop = document.getElementById('drawerBackdrop');
+      const drawerBody = document.getElementById('drawerBody');
+      let activeTab = 'house';
+
+      function openDrawer() { drawer.classList.add('open'); backdrop.classList.add('open'); renderDrawer(); }
+      function closeDrawer() { drawer.classList.remove('open'); backdrop.classList.remove('open'); }
+
+      document.getElementById('openMenuBtn').addEventListener('click', openDrawer);
+      document.getElementById('closeMenuBtn').addEventListener('click', closeDrawer);
+      backdrop.addEventListener('click', closeDrawer);
+      document.getElementById('upgradeHudBtn').addEventListener('click', () => { activeTab = 'house'; openDrawer(); });
+      document.getElementById('audioBtn').addEventListener('click', cycleAudioMode);
+
+      document.getElementById('snapBtn').addEventListener('click', () => {
+        playSfx('coin');
+        const cfg = getPhaseCfg();
+        const { h24, min } = getClock();
+        recordAlbumMoment(`Kenangan ${cfg.shortTitle}`, `Keluarga meluangkan masa bersama pada pukul ${formatClock12(h24, min)}.`);
+        saveToCloud(true);
+        showToast('📸 Gambar kenangan disimpan ke dalam Album!');
       });
 
       document.getElementById('zoomInBtn').addEventListener('click', () => {
         camera.zoom = Math.min(camera.maxZoom, camera.zoom * 1.18);
       });
-      document.getElementById('zoomFitBtn').addEventListener('click', applyFitZoom);
       document.getElementById('zoomOutBtn').addEventListener('click', () => {
         camera.zoom = Math.max(camera.minZoom, camera.zoom * 0.84);
       });
+      document.getElementById('zoomFitBtn').addEventListener('click', () => {
+        camera.followMode = false;
+        document.getElementById('followBtn').classList.remove('active');
+        applyFitCamera(true);
+      });
+      document.getElementById('followBtn').addEventListener('click', () => {
+        camera.followMode = !camera.followMode;
+        document.getElementById('followBtn').classList.toggle('active', camera.followMode);
+        if (camera.followMode) showToast(`🎯 Kamera mengikut ${PROFILES[selectedCharId]?.name || 'Watak'}`);
+      });
 
-      let lastFrame = performance.now();
-      let hudAccum = 0;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => { activeTab = btn.dataset.tab; renderDrawer(); });
+      });
 
-      function tick(now) {
-        const dt = Math.min(0.05, Math.max(0.001, (now - lastFrame) / 1000));
-        lastFrame = now;
-
-        const workActive = isWorkHours();
-        const anyoneHomeAwake = characters.some(c => c.active && !c.atWork && !c.isPet && c.id !== 'papa' && c.id !== 'mama');
-        const ffMult = (workActive && state.autoFastForwardWork && !anyoneHomeAwake) ? 8.0 : 1.0;
-
-        // 1 saat sebenar = 4 minit virtual (atau 32 minit virtual semasa auto fast-forward waktu kerja)
-        state.virtualMinutes += dt * 4.0 * ffMult;
-        const newDay = Math.floor(state.virtualMinutes / 1440) + 1;
-        if (newDay !== state.dayNumber) {
-          state.dayNumber = newDay;
-          processNewDayEconomy(newDay);
-          syncUnlockedRoster();
-        }
-
-        // Kemas kini status kerja Papa & Mama (8:00 AM - 6:00 PM Isnin-Jumaat)
-        ['papa', 'mama'].forEach(pid => {
-          const parent = characters.find(c => c.id === pid);
-          if (!parent) return;
-          if (workActive && !parent.atWork) {
-            parent.atWork = true;
-            parent.visible = false;
-            parent.activity = 'Bekerja (8:00 AM – 6:00 PM)';
-            addMemory(parent, 'Bertolak ke tempat kerja (8:00 AM).');
-            if (pid === 'papa') setTicker('💼 8:00 AM: Papa & Mama bertolak ke tempat kerja hingga 6:00 PM.');
-          } else if (!workActive && parent.atWork) {
-            parent.atWork = false;
-            parent.visible = true;
-            const homePt = getRoomCenterForPhase('tv');
-            parent.x = homePt.x + (pid === 'papa' ? -14 : 14);
-            parent.y = homePt.y;
-            pickNextActivity(parent);
-            spawnBubble(parent, 'Alhamdulillah, dah balik kerja!');
-            addMemory(parent, 'Pulang ke rumah dari tempat kerja (6:00 PM).');
-            if (pid === 'papa') setTicker('🏡 6:00 PM: Papa & Mama pulang ke rumah! Masa bersama keluarga.');
-          }
-        });
-
-        // Kemas kini pergerakan & keperluan watak
-        characters.forEach(ch => {
-          if (!ch.active || !ch.visible || ch.atWork) return;
-          ch.animPhase += dt * 2.2;
-          ch.needs.lapar = Math.min(100, ch.needs.lapar + dt * 0.35);
-          ch.needs.tenaga = ch.actionMode === 'sleep'
-            ? Math.min(100, ch.needs.tenaga + dt * 2.5)
-            : Math.max(10, ch.needs.tenaga - dt * 0.25);
-
-          if (ch.targetX !== null && ch.targetY !== null) {
-            const dx = ch.targetX - ch.x;
-            const dy = ch.targetY - ch.y;
-            const dist = Math.hypot(dx, dy);
-            if (dist > 3) {
-              ch.facing = dx >= 0 ? 1 : -1;
-              ch.x += (dx / dist) * ch.speed * dt;
-              ch.y += (dy / dist) * ch.speed * dt;
-            } else {
-              ch.targetX = null;
-              ch.targetY = null;
-            }
-          } else {
-            ch.timer -= dt;
-            if (ch.timer <= 0) pickNextActivity(ch);
-          }
-        });
-
-        // Kemas kini gelembung ucapan
-        for (let i = activeBubbles.length - 1; i >= 0; i--) {
-          activeBubbles[i].ttl -= dt;
-          if (activeBubbles[i].ttl <= 0) activeBubbles.splice(i, 1);
-        }
-
-        drawWorld(now / 1000);
-
-        hudAccum += dt;
-        if (hudAccum >= 0.5) {
-          hudAccum = 0;
-          updateHud();
-          saveGameState(false);
-        }
-
-        requestAnimationFrame(tick);
+      function setStoryText(txt) {
+        const el = document.getElementById('storyText');
+        if (el) el.textContent = txt;
       }
 
-      window.addEventListener('resize', resizeCanvas);
-      resizeCanvas();
-      loadInitialGameState().then(() => {
-        requestAnimationFrame(tick);
-      });
-    })();
-  </script>
-</body>
-</html>
+      function updateHud() {
+        const cfg = getPhaseCfg();
+        const next = getNextPhaseCfg();
+        const { h24, min } = getClock();
+
+        document.getElementById('phaseTag').textContent = cfg.shortTitle;
+        document.getElementById('moneyTag').textContent = `RM ${state.savings.toLocaleString()}`;
+        document.getElementById('dayTag').textContent = `Bln ${getMonthNum()} · Hari ${state.dayNumber} (${getWeekdayName()})`;
+        document.getElementById('clockTag').textContent = formatClock12(h24, min);
+        document.getElementById('weatherTag').textContent = state.weather === 'rain' ? '🌧️ Hujan' : '☀️ Cerah';
+        document.getElementById('salaryLabel').textContent = `Gaji: RM${(cfg.papaSalary + cfg.mamaSalary).toLocaleString()}/bln`;
+
+        const workOn = isWorkHours();
+        const othersAwake = characters.some(c => c.active && !c.atWork && !c.isPet && c.id !== 'papa' && c.id !== 'mama');
+        document.getElementById('ffTag').classList.toggle('active', workOn && state.autoFastForwardWork && !othersAwake);
+
+        const upBtn = document.getElementById('upgradeHudBtn');
+        if (next && state.savings >= next.upgrade
