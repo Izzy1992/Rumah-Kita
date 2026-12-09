@@ -755,7 +755,7 @@
         return off;
       }
 
-      // Matriks Sprite Pokok Rendang 16-Bit (24x28 piksel)
+      // Matriks Sprite Pokok Rendang 16-Bit (24x24 piksel)
       const TREE_SPRITE = bakeSprite('tree_16bit', [
         '........GGGGGGGG........',
         '......GGLLLLLLLLGG......',
@@ -790,7 +790,7 @@
         T: '#7c4d2b'
       }, 2);
 
-      // Matriks Sprite Basikal 16-Bit (22x14 piksel)
+      // Matriks Sprite Basikal 16-Bit (22x11 piksel)
       const BIKE_SPRITE = bakeSprite('bike_16bit', [
         '.....OOO......OOO.....',
         '......O........O......',
@@ -808,7 +808,7 @@
         R: '#dc2626'
       }, 1);
 
-      // Matriks Sprite Kereta Keluarga 16-Bit (20x32 piksel)
+      // Matriks Sprite Kereta Keluarga 16-Bit (20x23 piksel)
       const CAR_SPRITE = bakeSprite('car_16bit', [
         '....OOOOOOOOOOOO....',
         '..OOBBBBBBBBBBBBOO..',
@@ -1115,12 +1115,12 @@
       function getSpot(key, chId) {
         if (state.phase === 1) {
           const map = {
-            sleep:  { x: (chId === 'papa' ? 20.5 : 22.0) * TILE, y: 16.5 * TILE, label: 'Tidur lena bersama pasangan' },
-            cook:   { x: 31.5 * TILE, y: 17.5 * TILE, label: 'Memasak di dapur mini' },
-            eat:    { x: (chId === 'papa' ? 20.5 : 22.5) * TILE, y: 22.5 * TILE, label: 'Makan bersama di meja' },
-            tv:     { x: (chId === 'papa' ? 24.8 : 26.5) * TILE, y: 19.5 * TILE, label: 'Berbual & berehat di bilik studio' },
-            hygiene:{ x: 31.5 * TILE, y: 23.5 * TILE, label: 'Membersihkan diri di tandas' },
-            garden: { x: 24 * TILE, y: 30 * TILE, label: 'Mengambil angin di halaman' }
+            sleep:   { x: (chId === 'papa' ? 20.5 : 22.0) * TILE, y: 16.5 * TILE, label: 'Tidur lena bersama pasangan' },
+            cook:    { x: 31.5 * TILE, y: 17.5 * TILE, label: 'Memasak di dapur mini' },
+            eat:     { x: (chId === 'papa' ? 20.5 : 22.5) * TILE, y: 22.5 * TILE, label: 'Makan bersama di meja' },
+            tv:      { x: (chId === 'papa' ? 24.8 : 26.5) * TILE, y: 19.5 * TILE, label: 'Berbual & berehat di bilik studio' },
+            hygiene: { x: 31.5 * TILE, y: 23.5 * TILE, label: 'Membersihkan diri di tandas' },
+            garden:  { x: 24 * TILE, y: 30 * TILE, label: 'Mengambil angin di halaman' }
           };
           return map[key] || map.tv;
         }
@@ -1138,13 +1138,13 @@
         }
         if (state.phase === 3) {
           const map = {
-            sleep:  { x: (chId === 'papa' ? 12.5 : chId === 'mama' ? 14.0 : chId === 'isaac' ? 24.5 : 29.5) * TILE, y: 10.5 * TILE, label: 'Tidur lena di katil' },
-            cook:   { x: 37 * TILE, y: 10.5 * TILE, label: 'Memasak untuk anak-anak' },
-            eat:    { x: 36 * TILE, y: 14.5 * TILE, label: 'Makan malam bersama keluarga' },
-            tv:     { x: 19 * TILE, y: 22 * TILE, label: 'Menonton TV di Ruang Tamu' },
-            slide:  { x: 13 * TILE, y: 33 * TILE, label: 'Bermain gelongsor & buaian' },
-            pets:   { x: 17 * TILE, y: 34 * TILE, label: 'Bermain bersama Tamtam (Kucing)' },
-            hygiene:{ x: 36 * TILE, y: 22 * TILE, label: 'Mandi di Bilik Mandi' }
+            sleep:   { x: (chId === 'papa' ? 12.5 : chId === 'mama' ? 14.0 : chId === 'isaac' ? 24.5 : 29.5) * TILE, y: 10.5 * TILE, label: 'Tidur lena di katil' },
+            cook:    { x: 37 * TILE, y: 10.5 * TILE, label: 'Memasak untuk anak-anak' },
+            eat:     { x: 36 * TILE, y: 14.5 * TILE, label: 'Makan malam bersama keluarga' },
+            tv:      { x: 19 * TILE, y: 22 * TILE, label: 'Menonton TV di Ruang Tamu' },
+            slide:   { x: 13 * TILE, y: 33 * TILE, label: 'Bermain gelongsor & buaian' },
+            pets:    { x: 17 * TILE, y: 34 * TILE, label: 'Bermain bersama Tamtam (Kucing)' },
+            hygiene: { x: 36 * TILE, y: 22 * TILE, label: 'Mandi di Bilik Mandi' }
           };
           return map[key] || map.tv;
         }
@@ -2167,4 +2167,431 @@
         document.getElementById('ffTag').classList.toggle('active', workOn && state.autoFastForwardWork && !othersAwake);
 
         const upBtn = document.getElementById('upgradeHudBtn');
-        if (next && state.savings >= next.upgrade
+        if (next && state.savings >= next.upgradeCost) {
+          upBtn.classList.add('gold');
+          upBtn.textContent = `🏡 Naik Taraf (RM${next.upgradeCost.toLocaleString()})`;
+        } else {
+          upBtn.classList.remove('gold');
+          upBtn.textContent = next ? '🏡 Naik Taraf' : '🏡 Maksimum';
+        }
+      }
+
+      function renderDrawer() {
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === activeTab);
+        });
+
+        const cfg = getPhaseCfg();
+        const next = getNextPhaseCfg();
+
+        if (activeTab === 'house') {
+          const totalSal = cfg.papaSalary + cfg.mamaSalary;
+          const netMonthly = totalSal - cfg.monthlyBills;
+          let html = `
+            <div class="card">
+              <h4>📊 Kewangan &amp; Rutin Bulanan</h4>
+              <div class="stat-row"><span>Simpanan Semasa</span><strong style="color:#166534;">RM ${state.savings.toLocaleString()}</strong></div>
+              <div class="stat-row"><span>Gaji Papa + Mama</span><strong>RM ${totalSal.toLocaleString()} / bln</strong></div>
+              <div class="stat-row"><span>Bil &amp; Perbelanjaan</span><span style="color:#b91c1c;">-RM ${cfg.monthlyBills.toLocaleString()} / bln</span></div>
+              <div class="stat-row"><span>Anggaran Lebihan</span><strong>+RM ${netMonthly.toLocaleString()} / bln</strong></div>
+              <div class="stat-row" style="margin-top:4px;">
+                <span>Laju Masa Waktu Kerja (8AM–6PM)</span>
+                <button class="px-btn ${state.autoFastForwardWork ? 'green' : ''}" id="toggleFfBtn">
+                  ${state.autoFastForwardWork ? '⏩ Aktif' : '▶️ Normal'}
+                </button>
+              </div>
+            </div>
+          `;
+
+          if (next) {
+            const canAfford = state.savings >= next.upgradeCost;
+            const pct = Math.min(100, Math.round((state.savings / next.upgradeCost) * 100));
+            html += `
+              <div class="card">
+                <h4>🔨 Sasaran Naik Taraf Seterusnya</h4>
+                <div style="font-weight:900;font-size:13px;color:var(--wood-dark);">${next.title}</div>
+                <div style="font-size:11px;color:var(--ink-muted);margin:3px 0 7px;">${next.subtitle}</div>
+                <div class="bar-wrap">
+                  <div class="bar-top">
+                    <span>Dana Terkumpul (${pct}%)</span>
+                    <span>RM ${state.savings.toLocaleString()} / RM ${next.upgradeCost.toLocaleString()}</span>
+                  </div>
+                  <div class="bar-bg">
+                    <div class="bar-fill" style="width:${pct}%;background:${canAfford ? '#22c55e' : '#eab308'};"></div>
+                  </div>
+                </div>
+                <button class="px-btn ${canAfford ? 'gold' : ''}" id="doUpgradeBtn" style="width:100%;justify-content:center;margin-top:6px;" ${canAfford ? '' : 'disabled'}>
+                  ${canAfford ? `✨ Bina ${next.title} Sekarang!` : `Kumpul Lagi RM ${(next.upgradeCost - state.savings).toLocaleString()}`}
+                </button>
+              </div>
+            `;
+          }
+
+          html += `<div class="card"><h4>🗺️ Pelan 4 Fasa Rumah Kita</h4>`;
+          PHASES.forEach(p => {
+            const isCur = p.phase === state.phase;
+            const isDone = p.phase < state.phase;
+            html += `
+              <div class="phase-box ${isCur ? 'current' : ''}">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <strong style="font-size:12px;">${p.title}</strong>
+                  <span class="chip">${isCur ? '✅ Semasa' : isDone ? '✔️ Selesai' : `RM ${p.upgradeCost.toLocaleString()}`}</span>
+                </div>
+                <ul class="mem-list" style="margin-top:5px;">
+                  ${p.features.map(f => `<li>${f}</li>`).join('')}
+                </ul>
+              </div>
+            `;
+          });
+          html += `</div>`;
+          drawerBody.innerHTML = html;
+
+          const ffBtn = document.getElementById('toggleFfBtn');
+          if (ffBtn) {
+            ffBtn.addEventListener('click', () => {
+              state.autoFastForwardWork = !state.autoFastForwardWork;
+              saveToCloud(true);
+              renderDrawer();
+            });
+          }
+          const upBtn = document.getElementById('doUpgradeBtn');
+          if (upBtn) upBtn.addEventListener('click', performUpgrade);
+
+        } else if (activeTab === 'family') {
+          let html = `<div class="card"><h4>👨‍👩‍👦‍👦 Ahli Keluarga, Haiwan &amp; Tetamu</h4>`;
+          characters.forEach(ch => {
+            const statusTxt = !ch.active
+              ? '🔒 Belum dibuka'
+              : ch.atWork
+                ? '💼 Di tempat kerja'
+                : `🟢 ${ch.activity}`;
+            html += `
+              <div class="stat-row" style="cursor:pointer;" data-pick-char="${ch.id}">
+                <div>
+                  <strong style="font-size:12px;">${ch.name}</strong>
+                  <span style="font-size:10.5px;color:var(--ink-muted);"> (${ch.role})</span>
+                  <div style="font-size:10.5px;color:var(--wood-mid);">${statusTxt}</div>
+                </div>
+                <button class="px-btn" style="padding:3px 7px;font-size:10px;">Lihat</button>
+              </div>
+            `;
+          });
+          html += `</div>`;
+          drawerBody.innerHTML = html;
+
+          drawerBody.querySelectorAll('[data-pick-char]').forEach(row => {
+            row.addEventListener('click', () => {
+              selectedCharId = row.dataset.pickChar;
+              const target = characters.find(c => c.id === selectedCharId);
+              if (target && target.active && target.visible) {
+                camera.x = target.x;
+                camera.y = target.y;
+              }
+              activeTab = 'inspect';
+              renderDrawer();
+            });
+          });
+
+        } else if (activeTab === 'inspect') {
+          const ch = characters.find(c => c.id === selectedCharId) || characters[0];
+          const bars = [
+            { label: 'Tenaga', val: Math.round(ch.needs.tenaga), col: '#22c55e' },
+            { label: 'Kenyang', val: Math.max(0, 100 - Math.round(ch.needs.lapar)), col: '#f59e0b' },
+            { label: 'Hiburan', val: Math.round(ch.needs.hiburan), col: '#3b82f6' },
+            { label: 'Sosial', val: Math.round(ch.needs.sosial), col: '#ec4899' }
+          ];
+
+          drawerBody.innerHTML = `
+            <div class="card">
+              <h4>🔍 Profil Watak: ${ch.name}</h4>
+              <div class="stat-row"><span>Peranan &amp; Umur</span><strong>${ch.role} · ${ch.age}</strong></div>
+              <div class="stat-row"><span>Status Semasa</span><strong>${ch.atWork ? '💼 Sedang bekerja (8AM–6PM)' : ch.activity}</strong></div>
+              <div style="margin:6px 0;">
+                ${ch.traits.map(t => `<span class="trait-pill">${t}</span>`).join('')}
+              </div>
+              <div class="thought-card">💭 "${ch.thought || 'Menikmati hari yang tenang di Rumah Kita.'}"</div>
+              ${bars.map(b => `
+                <div class="bar-wrap">
+                  <div class="bar-top"><span>${b.label}</span><span>${b.val}%</span></div>
+                  <div class="bar-bg"><div class="bar-fill" style="width:${b.val}%;background:${b.col};"></div></div>
+                </div>
+              `).join('')}
+              <div class="grid-2" style="margin-top:8px;">
+                <button class="px-btn primary" id="centerCharBtn" ${ch.active && ch.visible ? '' : 'disabled'}>🎯 Fokus Kamera</button>
+                <button class="px-btn" id="newActBtn" ${ch.active && !ch.atWork ? '' : 'disabled'}>🔄 Tukar Aktiviti</button>
+              </div>
+            </div>
+            <div class="card">
+              <h4>📝 Log Aktiviti Terkini ${ch.name}</h4>
+              ${ch.memory.length
+                ? `<ul class="mem-list">${ch.memory.map(m => `<li>${m}</li>`).join('')}</ul>`
+                : `<div style="font-size:11px;color:var(--ink-muted);">Belum ada catatan aktiviti baharu.</div>`}
+            </div>
+          `;
+
+          const centerBtn = document.getElementById('centerCharBtn');
+          if (centerBtn) {
+            centerBtn.addEventListener('click', () => {
+              camera.x = ch.x;
+              camera.y = ch.y;
+              camera.followMode = true;
+              document.getElementById('followBtn').classList.add('active');
+              closeDrawer();
+            });
+          }
+          const actBtn = document.getElementById('newActBtn');
+          if (actBtn) {
+            actBtn.addEventListener('click', () => {
+              chooseNextActivity(ch);
+              renderDrawer();
+            });
+          }
+
+        } else if (activeTab === 'album') {
+          drawerBody.innerHTML = `
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                <h4 style="margin:0;border:none;padding:0;">📸 Album Kenangan Keluarga</h4>
+                <button class="px-btn green" id="drawerSnapBtn">+ Simpan</button>
+              </div>
+              ${state.memories.map(m => `
+                <div class="phase-box" style="margin-bottom:6px;">
+                  <div style="font-size:10px;font-weight:900;color:var(--wood-mid);">${m.stamp}</div>
+                  <div style="font-size:12px;font-weight:800;margin:2px 0;">${m.title}</div>
+                  <div style="font-size:11px;color:var(--ink-muted);">${m.desc}</div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+          const sBtn = document.getElementById('drawerSnapBtn');
+          if (sBtn) {
+            sBtn.addEventListener('click', () => {
+              document.getElementById('snapBtn').click();
+              renderDrawer();
+            });
+          }
+
+        } else if (activeTab === 'cloud') {
+          drawerBody.innerHTML = `
+            <div class="card">
+              <h4>☁️ Simpanan Awan Merentas Peranti</h4>
+              <div style="font-size:11px;color:var(--ink-muted);margin-bottom:8px;">
+                Gunakan Kod Keluarga yang sama pada telefon atau komputer lain untuk menyambung kemajuan secara automatik.
+              </div>
+              <label style="font-size:11px;font-weight:800;display:block;margin-bottom:4px;">Kod Keluarga:</label>
+              <input class="input-px" id="familyCodeInput" value="${familyCode}" placeholder="contoh: keluarga-kita" />
+              <div class="grid-2" style="margin-top:8px;">
+                <button class="px-btn green" id="saveCloudNowBtn">⬆️ Simpan Sekarang</button>
+                <button class="px-btn primary" id="loadCloudNowBtn">⬇️ Muat Turun</button>
+              </div>
+              <div style="font-size:10.5px;color:var(--ink-muted);margin-top:7px;">
+                Status Awan: <strong>${cloudStatus === 'ok' ? '🟢 Tersambung' : cloudStatus === 'saving' ? '🟡 Menyimpan...' : '⚪ Tempatan / Sedia'}</strong>
+              </div>
+            </div>
+            <div class="card">
+              <h4>⚠️ Tetapan Semula</h4>
+              <button class="px-btn" id="resetGameBtn" style="background:#fee2e2;border-color:#991b1b;color:#7f1d1d;width:100%;justify-content:center;">
+                🗑️ Mula Semula Dari Fasa 1
+              </button>
+            </div>
+          `;
+
+          document.getElementById('saveCloudNowBtn').addEventListener('click', () => {
+            const val = document.getElementById('familyCodeInput').value.trim().toLowerCase().replace(/[^a-z0-9-_]/g, '');
+            if (val) {
+              familyCode = val;
+              localStorage.setItem(CODE_KEY, familyCode);
+            }
+            saveToCloud(true);
+            showToast(`☁️ Kemajuan disimpan di bawah kod "${familyCode}".`);
+            renderDrawer();
+          });
+
+          document.getElementById('loadCloudNowBtn').addEventListener('click', async () => {
+            const val = document.getElementById('familyCodeInput').value.trim().toLowerCase().replace(/[^a-z0-9-_]/g, '');
+            if (val) {
+              familyCode = val;
+              localStorage.setItem(CODE_KEY, familyCode);
+            }
+            await loadFromCloud();
+            showToast(`⬇️ Data "${familyCode}" berjaya dimuatkan!`);
+            renderDrawer();
+          });
+
+          document.getElementById('resetGameBtn').addEventListener('click', () => {
+            localStorage.removeItem(`${LOCAL_KEY}_${familyCode}`);
+            state.phase = 1;
+            state.savings = 1500;
+            state.dayNumber = 1;
+            state.virtualMinutes = 7 * 60;
+            state.lastBillMonth = 0;
+            state.memories = [
+              { stamp: 'Hari 1 · 07:00 AM', title: 'Permulaan Hidup Baharu', desc: 'Papa & Mama memulakan kehidupan berumah tangga di rumah kecil 1 bilik.' }
+            ];
+            buildWorldForPhase(1);
+            syncActiveCharacters();
+            characters.forEach(ch => {
+              ch.atWork = false;
+              if (ch.active) {
+                const sp = getSpot('tv', ch.id);
+                ch.x = sp.x;
+                ch.y = sp.y;
+                chooseNextActivity(ch);
+              }
+            });
+            applyFitCamera(true);
+            saveToCloud(true);
+            updateHud();
+            renderDrawer();
+            showToast('🔄 Permainan ditetapkan semula ke Fasa 1.');
+          });
+        }
+      }
+
+      /* =========================================================================
+         14. GELUNG SIMULASI MASA NYATA & INISIALISASI
+         ========================================================================= */
+      let hudRefreshAcc = 0;
+
+      function updateSimulation(dt) {
+        // 1. Kitaran cuaca semula jadi
+        state.weatherTimer -= dt;
+        if (state.weatherTimer <= 0) {
+          state.weather = state.weather === 'sunny' ? (Math.random() < 0.35 ? 'rain' : 'sunny') : 'sunny';
+          state.weatherTimer = state.weather === 'rain' ? 32 : 55;
+        }
+
+        if (state.weather === 'rain') {
+          rainDrops.forEach(d => {
+            d.x -= d.speed * 0.25 * dt;
+            d.y += d.speed * dt;
+            if (d.y > WORLD_H) { d.y = -10; d.x = Math.random() * WORLD_W; }
+            if (d.x < 0) d.x += WORLD_W;
+          });
+        }
+
+        // 2. Kelajuan masa maya (laju automatik semasa Papa & Mama bekerja 8AM-6PM jika tiada anak di rumah)
+        const workNow = isWorkHours();
+        const othersAwake = characters.some(c => c.active && !c.atWork && !c.isPet && c.id !== 'papa' && c.id !== 'mama');
+        const timeScale = (workNow && state.autoFastForwardWork && !othersAwake) ? 28 : 4.5;
+
+        const prevDay = state.dayNumber;
+        state.virtualMinutes += dt * timeScale;
+        state.dayNumber = Math.floor(state.virtualMinutes / 1440) + 1;
+        if (state.dayNumber > prevDay) {
+          for (let d = prevDay + 1; d <= state.dayNumber; d++) processNewDay(d);
+        }
+
+        syncActiveCharacters();
+
+        // 3. Status kerja Papa & Mama (Isnin - Jumaat, 8:00 AM - 6:00 PM)
+        ['papa', 'mama'].forEach(pid => {
+          const parent = characters.find(c => c.id === pid);
+          if (!parent || !parent.active) return;
+          if (workNow && !parent.atWork) {
+            parent.atWork = true;
+            parent.visible = false;
+            parent.activity = 'Bekerja di pejabat';
+            addCharMemory(parent, 'Keluar bekerja (8:00 AM)');
+          } else if (!workNow && parent.atWork) {
+            parent.atWork = false;
+            parent.visible = true;
+            parent.x = 24.5 * TILE;
+            parent.y = 28 * TILE;
+            chooseNextActivity(parent);
+            spawnBubble(parent, 'Assalamualaikum, dah balik kerja!', 3.2);
+            addCharMemory(parent, 'Pulang dari kerja');
+          }
+        });
+
+        // 4. Pergerakan & keperluan watak
+        characters.forEach(ch => {
+          if (!ch.active || !ch.visible || ch.atWork) return;
+          ch.animPhase += dt * 2.2;
+          ch.timer -= dt;
+
+          if (ch.targetX !== null && ch.targetY !== null) {
+            const dx = ch.targetX - ch.x;
+            const dy = ch.targetY - ch.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist > 2) {
+              const step = Math.min(dist, ch.speed * dt);
+              ch.x += (dx / dist) * step;
+              ch.y += (dy / dist) * step;
+              if (Math.abs(dx) > 0.5) ch.facing = dx >= 0 ? 1 : -1;
+            } else {
+              ch.targetX = null;
+              ch.targetY = null;
+            }
+          }
+
+          if (ch.actionMode === 'sleep') {
+            ch.needs.tenaga = Math.min(100, ch.needs.tenaga + dt * 4.5);
+          } else {
+            ch.needs.tenaga = Math.max(15, ch.needs.tenaga - dt * 0.45);
+          }
+          if (ch.actionMode === 'eat') {
+            ch.needs.lapar = Math.max(0, ch.needs.lapar - dt * 8);
+          } else {
+            ch.needs.lapar = Math.min(95, ch.needs.lapar + dt * 0.55);
+          }
+          if (['swim', 'slide', 'playroom', 'tv'].includes(ch.activityKey)) {
+            ch.needs.hiburan = Math.min(100, ch.needs.hiburan + dt * 2.5);
+          } else {
+            ch.needs.hiburan = Math.max(20, ch.needs.hiburan - dt * 0.35);
+          }
+
+          if (ch.timer <= 0) chooseNextActivity(ch);
+        });
+
+        // 5. Perbualan semula jadi & bualan gelembung
+        chatCooldown -= dt;
+        if (chatCooldown <= 0) {
+          chatCooldown = 9 + Math.random() * 6;
+          triggerNaturalChat();
+        }
+        for (let i = activeBubbles.length - 1; i >= 0; i--) {
+          activeBubbles[i].ttl -= dt;
+          if (activeBubbles[i].ttl <= 0) activeBubbles.splice(i, 1);
+        }
+
+        // 6. Kamera ikut watak dipilih
+        if (camera.followMode) {
+          const target = characters.find(c => c.id === selectedCharId);
+          if (target && target.active && target.visible) {
+            camera.x += (target.x - camera.x) * Math.min(1, dt * 6);
+            camera.y += (target.y - camera.y) * Math.min(1, dt * 6);
+          }
+        }
+
+        // 7. Kemas kini HUD & auto-simpan berkala
+        hudRefreshAcc += dt;
+        if (hudRefreshAcc >= 0.45) {
+          hudRefreshAcc = 0;
+          updateHud();
+          saveToCloud(false);
+        }
+      }
+
+      let lastFrame = performance.now();
+      function mainLoop(now) {
+        const dt = Math.min(0.1, (now - lastFrame) / 1000);
+        lastFrame = now;
+        updateSimulation(dt);
+        drawWorld(now / 1000);
+        requestAnimationFrame(mainLoop);
+      }
+
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        if (!camera.followMode) applyFitCamera(false);
+      });
+
+      resizeCanvas();
+      buildWorldForPhase(1);
+      loadFromCloud();
+      requestAnimationFrame(mainLoop);
+    })();
+  </script>
+</body>
+</html>
